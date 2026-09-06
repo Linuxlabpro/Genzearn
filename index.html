@@ -1,0 +1,999 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOREXTASK</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#07111f;
+    color:#fff;
+    padding-bottom:82px;
+}
+
+body.light{
+    background:#f2f5f8;
+    color:#111;
+}
+
+/* HEADER */
+
+.header{
+    height:64px;
+    background:#0b1625;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 16px;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.light .header{background:#fff}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.logo span{color:#00c98d}
+
+.icon-btn{
+    width:42px;
+    height:42px;
+    border:0;
+    border-radius:12px;
+    background:#17283d;
+    color:#fff;
+    font-size:19px;
+    cursor:pointer;
+}
+
+/* PAGES */
+
+.page{
+    display:none;
+    max-width:650px;
+    margin:auto;
+    padding:16px;
+}
+
+.page.active{display:block}
+
+.title{
+    margin:5px 0 6px;
+    font-size:24px;
+}
+
+.sub{
+    color:#9dacbd;
+    font-size:13px;
+    line-height:1.5;
+}
+
+/* WALLET */
+
+.wallet{
+    background:linear-gradient(135deg,#008b68,#00c98d);
+    padding:20px;
+    border-radius:22px;
+    margin-bottom:15px;
+}
+
+.balance{
+    font-size:34px;
+    font-weight:bold;
+    margin:8px 0;
+}
+
+/* HOME GRID */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:11px;
+}
+
+.home-btn{
+    min-height:112px;
+    padding:15px;
+    border:0;
+    border-radius:18px;
+    background:#101d2e;
+    color:#fff;
+    text-align:left;
+    cursor:pointer;
+}
+
+.home-btn:active,
+.btn:active,
+.btn2:active{
+    transform:scale(.97);
+}
+
+.home-icon{
+    display:block;
+    font-size:27px;
+    margin-bottom:9px;
+}
+
+.home-btn small{
+    display:block;
+    margin-top:5px;
+    color:#9dacbd;
+}
+
+/* CARD */
+
+.card{
+    background:#101d2e;
+    border-radius:18px;
+    padding:17px;
+    margin-bottom:13px;
+}
+
+/* INPUT */
+
+.input{
+    width:100%;
+    padding:15px;
+    margin-bottom:10px;
+    border-radius:13px;
+    border:1px solid #30425a;
+    background:#17283d;
+    color:#fff;
+    font-size:15px;
+}
+
+/* BUTTON */
+
+.btn,.btn2{
+    width:100%;
+    border:0;
+    border-radius:13px;
+    padding:15px;
+    margin-top:8px;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.btn{
+    background:#00c98d;
+    color:#fff;
+}
+
+.btn2{
+    background:#17283d;
+    color:#fff;
+}
+
+/* CAPTCHA */
+
+.captcha{
+    background:#f2f2f2;
+    color:#111;
+    border-radius:15px;
+    padding:20px;
+    text-align:center;
+    font-size:27px;
+    font-weight:bold;
+    letter-spacing:6px;
+    margin-bottom:12px;
+}
+
+/* PROFILE */
+
+.profile{text-align:center}
+
+.avatar{
+    width:82px;
+    height:82px;
+    border-radius:50%;
+    background:#00c98d;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:38px;
+    margin:auto;
+}
+
+.uid{
+    display:inline-block;
+    background:#17283d;
+    color:#00c98d;
+    padding:8px 13px;
+    border-radius:20px;
+    margin-top:10px;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-top:17px;
+    text-align:left;
+}
+
+.stat{
+    background:#17283d;
+    border-radius:14px;
+    padding:14px;
+}
+
+.stat small{color:#9dacbd}
+
+.stat b{
+    display:block;
+    margin-top:6px;
+}
+
+/* LOGIN */
+
+.login{
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    background:#07111f;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.login-box{
+    width:100%;
+    max-width:420px;
+    padding:23px;
+    border-radius:23px;
+    background:#101d2e;
+}
+
+/* BOTTOM NAV */
+
+.bottom{
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:72px;
+    background:#0b1625;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    z-index:500;
+}
+
+.nav{
+    border:0;
+    background:none;
+    color:#aab4c0;
+    font-size:10px;
+    cursor:pointer;
+}
+
+.nav span{
+    display:block;
+    font-size:21px;
+}
+
+.nav.active{color:#00c98d}
+
+/* LIGHT */
+
+.light .card,
+.light .home-btn,
+.light .login-box{
+    background:#fff;
+    color:#111;
+}
+
+.light .input,
+.light .btn2,
+.light .stat,
+.light .uid,
+.light .icon-btn{
+    background:#e8edf1;
+    color:#111;
+}
+
+.light .bottom{background:#fff}
+
+</style></head><body><!-- LOGIN --><div id="loginScreen" class="login"><div class="login-box"><h1 style="text-align:center">
+FOREX<span style="color:#00c98d">TASK</span>
+</h1><p class="sub" style="text-align:center">
+Create your FOREXTASK account
+</p><input id="nameInput" class="input" placeholder="Enter your name"><input id="secretInput" class="input" type="password"
+placeholder="Create secret code">
+
+<button class="btn" onclick="createAccount()">
+CREATE ACCOUNT
+</button></div>
+</div><!-- HEADER --><div class="header"><div class="logo">
+FOREX<span>TASK</span>
+</div><button class="icon-btn" onclick="showPage('settings')">
+⚙️
+</button></div><!-- HOME --><div id="home" class="page active"><h2 class="title">
+Welcome, <span id="homeName">User</span> 👋
+</h2><p class="sub">Your FOREXTASK dashboard</p><div class="wallet"><small>AVAILABLE BALANCE</small>
+
+<div id="balance" class="balance">₹0</div><small>FOREXTASK Wallet • Active</small>
+
+</div><div class="grid"><button class="home-btn" onclick="showPage('task')">
+<span class="home-icon">🎯</span>
+<b>Task</b>
+<small>Complete CAPTCHA</small>
+</button><button class="home-btn" onclick="comingSoon()">
+<span class="home-icon">🎲</span>
+<b>Bet</b>
+<small>Coming Soon</small>
+</button><button class="home-btn" onclick="showPage('lottery')">
+<span class="home-icon">🎟️</span>
+<b>Lottery</b>
+<small>Try your luck</small>
+</button><button class="home-btn" onclick="openBot()">
+<span class="home-icon">🤖</span>
+<b>Bot</b>
+<small>Official Payment Bot</small>
+</button><button class="home-btn" onclick="showPage('redeem')">
+<span class="home-icon">🎫</span>
+<b>Redeem</b>
+<small>Unlock withdrawal</small>
+</button><button class="home-btn" onclick="showPage('campaign')">
+<span class="home-icon">📢</span>
+<b>Campaign</b>
+<small>Updates & Offers</small>
+</button></div>
+</div><!-- TASK --><div id="task" class="page"><h2 class="title">🎯 CAPTCHA Task</h2><p class="sub">
+Complete the CAPTCHA correctly to receive a random reward.
+</p><div class="card"><div id="captcha" class="captcha">
+LOADING
+</div><input id="captchaInput" class="input"
+placeholder="Enter CAPTCHA">
+
+<button class="btn" onclick="checkCaptcha()">
+SUBMIT CAPTCHA
+</button><button class="btn2" onclick="newCaptcha()">
+🔄 NEW CAPTCHA
+</button><p id="captchaResult" class="sub"></p></div>
+</div><!-- LOTTERY --><div id="lottery" class="page"><h2 class="title">🎟️ Lottery</h2><div class="card" style="text-align:center"><div style="font-size:65px">🎟️</div><h2 style="color:#00c98d">
+BUY LOTTERY ₹249
+</h2><h2>
+WIN ₹5 LAKH<br>
+INSTANT*
+</h2><p class="sub">
+Open the official bot for information.
+</p><button class="btn" onclick="openBot()">
+🎟️ OPEN BOT FOR LOTTERY
+</button></div>
+</div><!-- REDEEM --><div id="redeem" class="page"><h2 class="title">🎫 Redeem Code</h2><div class="card"><p class="sub">
+Enter your valid redeem code to unlock withdrawal access.
+</p><input id="redeemInput" class="input"
+placeholder="Enter redeem code">
+
+<button class="btn" onclick="redeemCode()">
+VERIFY CODE
+</button><button class="btn2" onclick="openBot()">
+🤖 OPEN PAYMENT BOT
+</button><p id="redeemResult" class="sub"></p></div>
+</div><!-- WITHDRAW --><div id="withdraw" class="page"><h2 class="title">💸 Withdraw</h2><div id="lockedBox" class="card" style="text-align:center"><div style="font-size:55px">🔒</div><h3>Withdrawal Locked</h3><p class="sub">
+Redeem a valid code first to unlock withdrawal access.
+</p><button class="btn" onclick="showPage('redeem')">
+GO TO REDEEM
+</button></div><div id="withdrawBox" class="card" style="display:none"><h3>Withdrawal Request</h3><p class="sub">
+Enter your amount and continue through the official bot.
+</p><input id="withdrawAmount" class="input"
+type="number"
+placeholder="Enter amount">
+
+<button class="btn" onclick="withdrawRequest()">
+CONTINUE TO PAYMENT BOT
+</button></div></div><!-- CAMPAIGN --><div id="campaign" class="page"><h2 class="title">📢 Campaign</h2><div class="card"><div style="
+height:160px;
+border-radius:17px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:68px;
+background:linear-gradient(135deg,#008b68,#075c9a)">
+🚀
+</div><h3>FOREXTASK Campaign</h3><p class="sub">
+Get official announcements and offers.
+</p><button class="btn" onclick="openBot()">
+🤖 OPEN OFFICIAL BOT
+</button></div></div><!-- PROFILE --><div id="profile" class="page"><h2 class="title">👤 Profile</h2><div class="card profile"><div class="avatar">👤</div><h2 id="profileName">User</h2><p class="sub">FOREXTASK MEMBER</p><div id="userID" class="uid">
+FT-000000
+</div><div class="stats"><div class="stat">
+<small>Wallet Balance</small>
+<b id="profileBalance">₹0</b>
+</div><div class="stat">
+<small>Tasks Completed</small>
+<b id="taskCount">0</b>
+</div><div class="stat">
+<small>Withdrawal</small>
+<b id="withdrawStatus">Locked</b>
+</div><div class="stat">
+<small>Account Status</small>
+<b>Active</b>
+</div></div></div><button class="btn2" onclick="openBot()">
+🤖 @Forexpaygate_bot
+</button><button class="btn2" onclick="openBot()">
+💬 SUPPORT
+</button></div><!-- SETTINGS --><div id="settings" class="page"><h2 class="title">⚙️ Settings</h2><div class="card"><h3>Appearance</h3><button class="btn2" onclick="setTheme('dark')">
+🌙 DARK THEME
+</button><button class="btn2" onclick="setTheme('light')">
+☀️ LIGHT THEME
+</button><button class="btn" onclick="showPage('home')">
+BACK HOME
+</button></div></div><!-- BOTTOM NAV --><div class="bottom"><button class="nav active" onclick="showPage('home')">
+<span>🏠</span>
+Home
+</button><button class="nav" onclick="showPage('task')">
+<span>🎯</span>
+Task
+</button><button class="nav" onclick="showPage('redeem')">
+<span>🎫</span>
+Redeem
+</button><button class="nav" onclick="showPage('withdraw')">
+<span>💸</span>
+Withdraw
+</button><button class="nav" onclick="showPage('profile')">
+<span>👤</span>
+Profile
+</button></div><script>
+
+/* ================================
+   FOREXTASK CONFIG
+================================ */
+
+var BOT_URL = "https://t.me/Forexpaygate_bot";
+
+var captchaCode = "";
+
+var userData = null;
+
+
+/* ================================
+   STORAGE
+================================ */
+
+function saveUser(){
+
+    try{
+
+        localStorage.setItem(
+            "forextaskUser",
+            JSON.stringify(userData)
+        );
+
+    }catch(e){}
+
+}
+
+
+function loadUser(){
+
+    try{
+
+        var data =
+            localStorage.getItem("forextaskUser");
+
+        if(data){
+
+            userData =
+                JSON.parse(data);
+
+        }
+
+    }catch(e){
+
+        userData = null;
+
+    }
+
+}
+
+
+/* ================================
+   ACCOUNT
+================================ */
+
+function createAccount(){
+
+    var name =
+        document.getElementById("nameInput")
+        .value
+        .trim();
+
+    var secret =
+        document.getElementById("secretInput")
+        .value
+        .trim();
+
+
+    if(name.length < 2){
+
+        alert("Please enter your name.");
+
+        return;
+
+    }
+
+
+    if(secret.length < 4){
+
+        alert("Secret code must be at least 4 characters.");
+
+        return;
+
+    }
+
+
+    userData = {
+
+        name:name,
+
+        secret:secret,
+
+        id:"FT-" +
+        Date.now().toString().slice(-8),
+
+        balance:0,
+
+        tasks:0
+
+    };
+
+
+    saveUser();
+
+
+    document.getElementById(
+        "loginScreen"
+    ).style.display = "none";
+
+
+    updateUI();
+
+
+    alert("Account created successfully!");
+
+}
+
+
+/* ================================
+   UI
+================================ */
+
+function updateUI(){
+
+    if(!userData){
+
+        return;
+
+    }
+
+
+    document.getElementById("homeName")
+        .textContent = userData.name;
+
+
+    document.getElementById("profileName")
+        .textContent = userData.name;
+
+
+    document.getElementById("userID")
+        .textContent = userData.id;
+
+
+    document.getElementById("balance")
+        .textContent =
+        "₹" + Number(userData.balance || 0);
+
+
+    document.getElementById("profileBalance")
+        .textContent =
+        "₹" + Number(userData.balance || 0);
+
+
+    document.getElementById("taskCount")
+        .textContent =
+        Number(userData.tasks || 0);
+
+
+    updateWithdrawUI();
+
+}
+
+
+/* ================================
+   NAVIGATION
+================================ */
+
+function showPage(pageName){
+
+    var pages =
+        document.querySelectorAll(".page");
+
+    for(var i=0;i<pages.length;i++){
+
+        pages[i].classList.remove("active");
+
+    }
+
+
+    var page =
+        document.getElementById(pageName);
+
+    if(page){
+
+        page.classList.add("active");
+
+    }
+
+
+    var navs =
+        document.querySelectorAll(".nav");
+
+    for(var j=0;j<navs.length;j++){
+
+        navs[j].classList.remove("active");
+
+    }
+
+
+    var map = {
+
+        home:0,
+        task:1,
+        redeem:2,
+        withdraw:3,
+        profile:4
+
+    };
+
+
+    if(map[pageName] !== undefined){
+
+        navs[map[pageName]]
+            .classList.add("active");
+
+    }
+
+
+    window.scrollTo(0,0);
+
+}
+
+
+/* ================================
+   CAPTCHA
+================================ */
+
+function newCaptcha(){
+
+    var chars =
+        "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+
+    captchaCode = "";
+
+
+    for(var i=0;i<6;i++){
+
+        captchaCode +=
+            chars.charAt(
+                Math.floor(
+                    Math.random()*chars.length
+                )
+            );
+
+    }
+
+
+    document.getElementById("captcha")
+        .textContent = captchaCode;
+
+
+    document.getElementById("captchaInput")
+        .value = "";
+
+
+    document.getElementById("captchaResult")
+        .textContent = "";
+
+}
+
+
+function checkCaptcha(){
+
+    if(!userData){
+
+        alert("Please create account first.");
+
+        return;
+
+    }
+
+
+    var answer =
+        document.getElementById("captchaInput")
+        .value
+        .trim()
+        .toUpperCase();
+
+
+    if(answer === captchaCode){
+
+        var reward =
+            Math.floor(Math.random()*7)+4;
+
+
+        userData.balance =
+            Number(userData.balance || 0)
+            + reward;
+
+
+        userData.tasks =
+            Number(userData.tasks || 0)
+            + 1;
+
+
+        saveUser();
+
+
+        updateUI();
+
+
+        document.getElementById("captchaResult")
+            .textContent =
+            "✅ Correct! ₹" +
+            reward +
+            " added to wallet.";
+
+
+        setTimeout(newCaptcha,1200);
+
+    }else{
+
+        document.getElementById("captchaResult")
+            .textContent =
+            "❌ Incorrect CAPTCHA.";
+
+    }
+
+}
+
+
+/* ================================
+   REDEEM
+================================ */
+
+function redeemCode(){
+
+    var code =
+        document.getElementById("redeemInput")
+        .value
+        .trim();
+
+
+    if(code === "UserGetsMoney"){
+
+        try{
+
+            localStorage.setItem(
+                "forextaskWithdraw",
+                "yes"
+            );
+
+        }catch(e){}
+
+
+        document.getElementById("redeemResult")
+            .textContent =
+            "✅ Withdrawal unlocked!";
+
+
+        updateWithdrawUI();
+
+    }else{
+
+        document.getElementById("redeemResult")
+            .textContent =
+            "❌ Invalid redeem code.";
+
+    }
+
+}
+
+
+/* ================================
+   WITHDRAW
+================================ */
+
+function updateWithdrawUI(){
+
+    var unlocked = null;
+
+    try{
+
+        unlocked =
+            localStorage.getItem(
+                "forextaskWithdraw"
+            );
+
+    }catch(e){}
+
+
+    if(unlocked === "yes"){
+
+        document.getElementById("lockedBox")
+            .style.display = "none";
+
+
+        document.getElementById("withdrawBox")
+            .style.display = "block";
+
+
+        document.getElementById("withdrawStatus")
+            .textContent = "Unlocked";
+
+    }else{
+
+        document.getElementById("lockedBox")
+            .style.display = "block";
+
+
+        document.getElementById("withdrawBox")
+            .style.display = "none";
+
+
+        document.getElementById("withdrawStatus")
+            .textContent = "Locked";
+
+    }
+
+}
+
+
+function withdrawRequest(){
+
+    var amount =
+        Number(
+            document.getElementById(
+                "withdrawAmount"
+            ).value
+        );
+
+
+    if(!amount || amount <= 0){
+
+        alert("Enter valid amount.");
+
+        return;
+
+    }
+
+
+    if(!userData){
+
+        alert("Please login first.");
+
+        return;
+
+    }
+
+
+    if(amount >
+        Number(userData.balance || 0)){
+
+        alert("Insufficient balance.");
+
+        return;
+
+    }
+
+
+    alert(
+        "Opening FOREXTASK Payment Bot."
+    );
+
+
+    openBot();
+
+}
+
+
+/* ================================
+   BOT
+================================ */
+
+function openBot(){
+
+    window.location.href = BOT_URL;
+
+}
+
+
+/* ================================
+   THEME
+================================ */
+
+function setTheme(theme){
+
+    if(theme === "light"){
+
+        document.body.classList.add("light");
+
+    }else{
+
+        document.body.classList.remove("light");
+
+    }
+
+
+    try{
+
+        localStorage.setItem(
+            "forextaskTheme",
+            theme
+        );
+
+    }catch(e){}
+
+}
+
+
+/* ================================
+   BET
+================================ */
+
+function comingSoon(){
+
+    alert("🎲 This feature is coming soon!");
+
+}
+
+
+/* ================================
+   START APP
+================================ */
+
+loadUser();
+
+
+try{
+
+    var savedTheme =
+        localStorage.getItem(
+            "forextaskTheme"
+        );
+
+    if(savedTheme === "light"){
+
+        document.body.classList.add("light");
+
+    }
+
+}catch(e){}
+
+
+if(userData && userData.name){
+
+    document.getElementById("loginScreen")
+        .style.display = "none";
+
+    updateUI();
+
+}
+
+
+newCaptcha();
+
+updateWithdrawUI();
+
+</script></body>
+  </html>
