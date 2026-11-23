@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b12">
+<title>LuckyDraw | Welcome</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b12;color:#f5f6fa;font-family:Arial,sans-serif}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:16px 5%;background:#101522;border-bottom:1px solid #293247}
+.logo{font-size:23px;font-weight:900;letter-spacing:-1px}
+.logo span{color:#8b7cff}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+button{padding:12px 16px;border:0;border-radius:9px;background:#8b7cff;color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#252e40;color:white}
+button:hover{opacity:.85}
+main{width:min(950px,92%);margin:25px auto 80px}
+.hidden{display:none!important}
+.panel,.card{background:#121827;border:1px solid #293247;border-radius:16px;padding:20px;margin:17px 0}
+h1{font-size:clamp(34px,7vw,55px);margin:10px 0}
+h2{margin-top:0}
+p{color:#aab4c7;line-height:1.65}
+label{display:block;margin:15px 0 7px;font-size:13px}
+input,textarea{width:100%;padding:14px;border-radius:9px;border:1px solid #354158;background:#090e18;color:white;font:inherit}
+textarea{min-height:90px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.hero{padding:30px;border-radius:20px;background:linear-gradient(135deg,#242044,#111827);border:1px solid #34304f}
+.bike{min-height:330px;position:relative;overflow:hidden;border-radius:20px;margin-bottom:20px;background:#111827;display:flex;align-items:center}
+.bike img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;opacity:.65}
+.bike:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080b12 5%,#080b12c9 55%,transparent)}
+.bikeText{position:relative;z-index:2;padding:25px;max-width:540px}
+.bikeText h2{font-size:clamp(35px,7vw,58px);margin:12px 0}
+.bikeText span{color:#9c8cff}
+.tag{color:#c9bfff;font-size:12px;letter-spacing:2px}
+.small{font-size:12px}
+table{width:100%;border-collapse:collapse}
+td{padding:12px 5px;border-bottom:1px solid #293247;overflow-wrap:anywhere}
+td:first-child{color:#929bad;width:35%}
+.status{color:#69e5b0;font-weight:bold}
+footer{text-align:center;padding:25px;color:#8290a5;font-size:12px}
+#message{padding:12px;color:#a99dff;font-size:13px}
+.qr-box{text-align:center;background:#090e18;border:1px solid #354158;border-radius:14px;padding:20px;margin-top:15px}
+.qr-box a{color:#b9adff;font-weight:bold}
+.qr-icon{font-size:65px;margin:12px}
+@media(max-width:550px){
+ header{padding:12px 4%;flex-wrap:wrap;gap:12px}
+ nav{width:100%;justify-content:space-between}
+ nav button{padding:10px}
+ .bike{min-height:300px}
+ .bikeText{padding:20px}
+ .hero{padding:22px}
+}
+@media print{
+ body{background:white;color:black}
+ header,footer,nav,button{display:none!important}
+ .card{background:white;color:black}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">LUCKY<span>DRAW</span></div>
+ <nav id="navigation" class="hidden">
+  <button onclick="page('home')">Home</button>
+  <button onclick="page('enroll')">Enroll</button>
+  <button onclick="page('profile')">Profile</button>
+  <button class="secondary" onclick="logout()">Logout</button>
+ </nav>
+</header>
+
+<main>
+
+<section id="auth">
+ <div class="panel">
+  <div class="logo">LUCKY<span>DRAW</span></div>
+  <h2>Welcome</h2>
+  <p>Create an account or sign in to continue.</p>
+
+  <div id="loginForm">
+   <h3>Login</h3>
+   <label>Mobile Number</label>
+   <input id="loginMobile" type="tel" placeholder="Mobile number">
+   <label>Password</label>
+   <input id="loginPass" type="password" placeholder="Password">
+   <div class="actions">
+    <button onclick="login()">Login</button>
+    <button class="secondary" onclick="switchAuth()">Create Account</button>
+   </div>
+  </div>
+
+  <div id="registerForm" class="hidden">
+   <h3>Register New Account</h3>
+   <label>Full Name</label>
+   <input id="regName" placeholder="Full name">
+   <label>Mobile Number</label>
+   <input id="regMobile" type="tel" placeholder="Mobile number">
+   <label>Password</label>
+   <input id="regPass" type="password" placeholder="Minimum 6 characters">
+   <div class="actions">
+    <button onclick="register()">Create Account</button>
+    <button class="secondary" onclick="switchAuth()">Back to Login</button>
+   </div>
+  </div>
+  <div id="message"></div>
+ </div>
+</section>
+
+<section id="application" class="hidden">
+
+<div id="homePage">
+ <div class="bike">
+  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kawasaki_Ninja_H2R_%2819786257286%29.jpg"
+   alt="Kawasaki Ninja H2R" onerror="this.style.display='none'">
+  <div class="bikeText">
+   <div class="tag">DREAM MACHINE</div>
+   <h2>KAWASAKI<br><span>NINJA H2R</span></h2>
+   <p>A symbol of performance, engineering and ambition.</p>
+   <button onclick="page('enroll')">Explore Now →</button>
+  </div>
+ </div>
+
+ <div class="hero">
+  <div class="tag">WELCOME TO LUCKYDRAW</div>
+  <h1>Welcome Back!</h1>
+  <p>Your personal enrollment and profile portal.</p>
+  <div class="actions">
+   <button onclick="page('enroll')">Start Enrollment</button>
+   <button class="secondary" onclick="page('profile')">My Profile</button>
+  </div>
+ </div>
+
+ <div class="grid">
+  <div class="card"><h3>👤 Personal Profile</h3><p>Manage your personal information.</p></div>
+  <div class="card"><h3>📋 Enrollment</h3><p>Submit your enrollment information.</p></div>
+  <div class="card"><h3>🎫 Digital Card</h3><p>View your enrollment record.</p></div>
+ </div>
+
+ <div class="panel">
+  <h3>Important Information</h3>
+  <p>The motorcycle is a showcase image, not a prize announcement. This prototype does not offer guaranteed prizes, financial returns or payment-based participation.</p>
+ </div>
+</div>
+
+<div id="enrollPage" class="hidden">
+ <div class="panel">
+  <h2>Enrollment Form</h2>
+
+  <label>First Name</label>
+  <input id="first" maxlength="40">
+
+  <label>Last Name</label>
+  <input id="last" maxlength="40">
+
+  <label>Mobile Number</label>
+  <input id="enrollMobile" type="tel">
+
+  <label>Address</label>
+  <textarea id="address"></textarea>
+
+  <label>About Yourself</label>
+  <textarea id="about"></textarea>
+
+  <label>Profile Photo</label>
+  <input id="photo" type="file" accept="image/*">
+
+  <!-- QR IMAGE VIEWER -->
+  <div class="qr-box">
+   <h3>QR Image</h3>
+   <p>Open your previously uploaded QR image for visual reference.</p>
+   <div class="qr-icon">▦</div>
+   <a href="https://ibb.co/fYbkD5P5" target="_blank" rel="noopener">
+    View Uploaded QR Image
+   </a>
+   <p class="small">View-only reference. No payment is processed by this website.</p>
+  </div>
+
+  <button onclick="saveEnrollment()">Submit Enrollment</button>
+  <p id="enrollMessage"></p>
+ </div>
+
+ <div id="cardResult" class="card hidden">
+  <h2>Enrollment Card</h2>
+  <img id="cardPhoto" style="width:90px;height:90px;object-fit:cover;border-radius:50%">
+  <h3 id="cardName"></h3>
+  <p id="cardID"></p>
+  <p class="status">ENROLLMENT COMPLETED</p>
+  <button onclick="window.print()">Print Card</button>
+ </div>
+</div>
+
+<div id="profilePage" class="hidden">
+ <div class="panel">
+  <h2>My Profile</h2>
+  <h3 id="profileName"></h3>
+  <p id="profileMobile"></p>
+  <hr>
+  <table>
+   <tr><td>First Name</td><td id="pFirst">-</td></tr>
+   <tr><td>Last Name</td><td id="pLast">-</td></tr>
+   <tr><td>Mobile</td><td id="pMobile">-</td></tr>
+   <tr><td>Address</td><td id="pAddress">-</td></tr>
+   <tr><td>About</td><td id="pAbout">-</td></tr>
+   <tr><td>Card ID</td><td id="pCard">-</td></tr>
+  </table>
+ </div>
+ <div class="panel">
+  <h3>Account Settings</h3>
+  <p>Sign out to switch to another registered account.</p>
+  <button onclick="logout()">Logout</button>
+ </div>
+</div>
+
+</section>
+</main>
+
+<footer>LUCKYDRAW © 2026 · Personal Enrollment Portal</footer>
+
+<script>
+"use strict";
+
+const STORAGE_KEY="lucky_v3_accounts";
+const SESSION_KEY="lucky_v3_session";
+let currentUser=null;
+
+function getUsers(){
+ try{
+  const value=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");
+  return value&&typeof value==="object"?value:{};
+ }catch(error){return {};}
+}
+
+function saveUsers(users){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(users));
+  return true;
+ }catch(error){
+  alert("Unable to save. Browser storage may be full.");
+  return false;
+ }
+}
+
+function msg(text){
+ document.getElementById("message").textContent=text;
+}
+
+function switchAuth(){
+ document.getElementById("loginForm").classList.toggle("hidden");
+ document.getElementById("registerForm").classList.toggle("hidden");
+ msg("");
+}
+
+function register(){
+ const name=document.getElementById("regName").value.trim();
+ const mobile=document.getElementById("regMobile").value.trim();
+ const pass=document.getElementById("regPass").value;
+
+ if(!name||!mobile||!pass){msg("Please complete all fields.");return;}
+ if(!/^[0-9+ ]{7,15}$/.test(mobile)){msg("Enter a valid mobile number.");return;}
+ if(pass.length<6){msg("Password must contain at least 6 characters.");return;}
+
+ const users=getUsers();
+ if(users[mobile]){msg("Account already exists. Please login.");return;}
+
+ users[mobile]={name,mobile,password:pass,profile:null};
+ if(!saveUsers(users))return;
+
+ msg("Account created. Please login.");
+ document.getElementById("loginMobile").value=mobile;
+ document.getElementById("loginForm").classList.remove("hidden");
+ document.getElementById("registerForm").classList.add("hidden");
+}
+
+function login(){
+ const mobile=document.getElementById("loginMobile").value.trim();
+ const pass=document.getElementById("loginPass").value;
+ const user=getUsers()[mobile];
+
+ if(!user||user.password!==pass){msg("Incorrect mobile number or password.");return;}
+
+ currentUser=user;
+ localStorage.setItem(SESSION_KEY,mobile);
+ showApplication();
+}
+
+function showApplication(){
+ document.getElementById("auth").classList.add("hidden");
+ document.getElementById("application").classList.remove("hidden");
+ document.getElementById("navigation").classList.remove("hidden");
+ updateProfile();
+ page("home");
+}
+
+function logout(){
+ localStorage.removeItem(SESSION_KEY);
+ currentUser=null;
+ document.getElementById("application").classList.add("hidden");
+ document.getElementById("navigation").classList.add("hidden");
+ document.getElementById("auth").classList.remove("hidden");
+ document.getElementById("loginPass").value="";
+ document.getElementById("loginForm").classList.remove("hidden");
+ document.getElementById("registerForm").classList.add("hidden");
+ msg("Logged out successfully.");
+}
+
+function page(name){
+ ["home","enroll","profile"].forEach(item=>{
+  document.getElementById(item+"Page").classList.toggle("hidden",item!==name);
+ });
+ if(name==="profile")updateProfile();
+ if(name==="enroll")loadEnrollment();
+}
+
+function loadEnrollment(){
+ if(!currentUser)return;
+ const p=currentUser.profile;
+ document.getElementById("cardResult").classList.add("hidden");
+ if(!p)return;
+
+ document.getElementById("first").value=p.first||"";
+ document.getElementById("last").value=p.last||"";
+ document.getElementById("enrollMobile").value=p.mobile||"";
+ document.getElementById("address").value=p.address||"";
+ document.getElementById("about").value=p.about||"";
+ renderCard(p);
+}
+
+function saveEnrollment(){
+ if(!currentUser)return;
+
+ const first=document.getElementById("first").value.trim();
+ const last=document.getElementById("last").value.trim();
+ const mobile=document.getElementById("enrollMobile").value.trim();
+ const address=document.getElementById("address").value.trim();
+ const about=document.getElementById("about").value.trim();
+ const file=document.getElementById("photo").files[0];
+
+ if(!first||!last||!mobile||!address){
+  document.getElementById("enrollMessage").textContent="Complete all required fields.";
+  return;
+ }
+ if(mobile!==currentUser.mobile){
+  document.getElementById("enrollMessage").textContent="Use your registered mobile number.";
+  return;
+ }
+ if(file&&(!file.type.startsWith("image/")||file.size>1024*1024)){
+  document.getElementById("enrollMessage").textContent="Choose an image under 1 MB.";
+  return;
+ }
+
+ const finish=photo=>{
+  const p={
+   first,last,mobile,address,about,
+   photo:photo||(currentUser.profile&&currentUser.profile.photo)||"",
+   cardID:currentUser.profile?.cardID||("LD-"+Date.now()),
+   date:new Date().toLocaleDateString()
+  };
+
+  currentUser.profile=p;
+  const users=getUsers();
+  users[currentUser.mobile]=currentUser;
+
+  if(!saveUsers(users))return;
+
+  document.getElementById("enrollMessage").textContent="Enrollment saved successfully.";
+  renderCard(p);
+  updateProfile();
+ };
+
+ if(file){
+  const reader=new FileReader();
+  reader.onload=()=>finish(reader.result);
+  reader.onerror=()=>document.getElementById("enrollMessage").textContent="Could not read image.";
+  reader.readAsDataURL(file);
+ }else{
+  finish("");
+ }
+}
+
+function renderCard(p){
+ if(!p)return;
+ document.getElementById("cardResult").classList.remove("hidden");
+ const photo=document.getElementById("cardPhoto");
+ photo.src=p.photo||"";
+ photo.style.display=p.photo?"block":"none";
+ document.getElementById("cardName").textContent=p.first+" "+p.last;
+ document.getElementById("cardID").textContent="Card ID: "+p.cardID;
+}
+
+function updateProfile(){
+ if(!currentUser)return;
+ const p=currentUser.profile||{};
+ document.getElementById("profileName").textContent=currentUser.name;
+ document.getElementById("profileMobile").textContent=currentUser.mobile;
+ document.getElementById("pFirst").textContent=p.first||"-";
+ document.getElementById("pLast").textContent=p.last||"-";
+ document.getElementById("pMobile").textContent=currentUser.mobile;
+ document.getElementById("pAddress").textContent=p.address||"-";
+ document.getElementById("pAbout").textContent=p.about||"-";
+ document.getElementById("pCard").textContent=p.cardID||"-";
+}
+
+(function(){
+ try{
+  const mobile=localStorage.getItem(SESSION_KEY);
+  if(!mobile)return;
+  const user=getUsers()[mobile];
+  if(user){
+   currentUser=user;
+   showApplication();
+  }else{
+   localStorage.removeItem(SESSION_KEY);
+  }
+ }catch(error){}
+})();
+</script>
+</body>
+</html>
