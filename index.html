@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#f5f1fa">
+<title>VioletPay Premium Demo</title>
+<style>
+*{box-sizing:border-box}
+:root{--p:#6424b5;--p2:#914be0;--bg:#f5f1fa;--ink:#292532;--muted:#777181;--white:#fff}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}
+button,input{font:inherit}
+button{border:0;cursor:pointer}
+header{background:linear-gradient(135deg,#6424b5,#914be0);color:white;padding:20px 18px 24px;border-radius:0 0 25px 25px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:800;letter-spacing:.3px}
+.demo{font-size:10px;background:#ffffff25;padding:6px 10px;border-radius:20px}
+.balance{margin-top:24px;font-size:13px;opacity:.85}
+.amount{font-size:32px;font-weight:800;margin-top:5px}
+main{padding:16px;padding-bottom:90px}
+.card{background:white;border-radius:18px;padding:17px;margin-bottom:15px;box-shadow:0 5px 20px #39235b0c}
+.section-title{font-size:16px;font-weight:800;margin-bottom:13px}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.action{background:#f5effd;border-radius:14px;padding:15px 5px;text-align:center;color:var(--p);font-weight:700;font-size:12px}
+.action .ico{font-size:25px;display:block;margin-bottom:7px}
+input{width:100%;padding:14px;border:1px solid #e4dfea;border-radius:12px;outline:none;margin:7px 0;background:#fff}
+input:focus{border-color:var(--p)}
+.primary{width:100%;background:linear-gradient(135deg,var(--p),var(--p2));color:white;padding:15px;border-radius:12px;font-weight:800;margin-top:9px}
+.secondary{background:#f0e8fa;color:var(--p);padding:12px;border-radius:11px;font-weight:700}
+.row{display:flex;gap:9px;align-items:center}
+.row>*{flex:1}
+.muted{font-size:12px;color:var(--muted);line-height:1.5}
+.hidden{display:none!important}
+.transaction{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #f0edf3}
+.transaction:last-child{border:0}
+.tx-name{font-weight:700;font-size:14px}
+.tx-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.tx-amount{font-weight:800;font-size:14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:12px 5px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -5px 20px #0000000c;z-index:10}
+nav button{background:none;color:#777181;font-size:11px}
+nav button.active{color:var(--p);font-weight:800}
+nav span{display:block;font-size:20px;margin-bottom:3px}
+.camera-box{background:#17131d;border-radius:18px;overflow:hidden;position:relative;min-height:330px;display:flex;align-items:center;justify-content:center}
+#video{width:100%;height:100%;min-height:330px;object-fit:cover;display:block}
+.scan-frame{position:absolute;width:220px;height:220px;border:3px solid #fff;border-radius:22px;box-shadow:0 0 0 999px #00000045;pointer-events:none}
+.scan-frame:after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:#b88aff;box-shadow:0 0 12px #b88aff;animation:scanline 2s infinite alternate}
+@keyframes scanline{from{transform:translateY(-90px)}to{transform:translateY(90px)}}
+.camera-message{position:absolute;color:white;text-align:center;padding:20px;font-size:13px;pointer-events:none}
+.camera-controls{display:flex;gap:8px;margin-top:12px}
+.camera-controls button{flex:1}
+.status{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;min-height:18px}
+.success-wrap{text-align:center;padding:22px 5px}
+.success-circle{width:100px;height:100px;background:#e7f8ee;border-radius:50%;display:grid;place-items:center;margin:15px auto;font-size:55px;color:#15964d;animation:pop .55s ease}
+@keyframes pop{0%{transform:scale(.3);opacity:0}75%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+.success-title{font-size:23px;font-weight:900;color:#15964d}
+.amount-big{font-size:32px;font-weight:900;margin:12px}
+.receipt{background:#f8f5fb;padding:15px;border-radius:14px;text-align:left;margin-top:18px;font-size:13px;line-height:1.9}
+.modal{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:20px;z-index:30}
+.modal-card{background:white;border-radius:20px;padding:22px;width:100%;max-width:380px}
+.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#292532;color:white;padding:12px 18px;border-radius:20px;font-size:12px;z-index:50;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="top">
+  <div class="logo">◈ VioletPay</div>
+  <div class="demo">DEMO MODE</div>
+ </div>
+ <div class="balance">Demo wallet balance</div>
+ <div class="amount" id="balance">₹430.00</div>
+</header>
+
+<main>
+ <section id="homePage">
+  <div class="card">
+   <div class="section-title">Quick actions</div>
+   <div class="actions">
+    <button class="action" onclick="openScanner()"><span class="ico">▦</span>Scan QR</button>
+    <button class="action" onclick="showPage('payPage')"><span class="ico">↗</span>Pay</button>
+    <button class="action" onclick="showPage('historyPage')"><span class="ico">◷</span>History</button>
+   </div>
+  </div>
+  <div class="card">
+   <div class="section-title">Recent transactions</div>
+   <div id="recentTransactions"><div class="muted">No transactions yet.</div></div>
+   <button class="secondary" style="width:100%;margin-top:10px" onclick="showPage('historyPage')">View all history</button>
+  </div>
+  <div class="card">
+   <div class="section-title">About this app</div>
+   <div class="muted">VioletPay is a local payment interface simulator. Payments, wallet balance and receipts are demonstrations only.</div>
+  </div>
+ </section>
+
+ <section id="scannerPage" class="hidden">
+  <div class="card">
+   <div class="section-title">Scan & Pay</div>
+   <div class="camera-box">
+    <video id="video" autoplay muted playsinline class="hidden"></video>
+    <div class="camera-message" id="cameraMessage">Camera is not started<br><br>Tap Start Camera</div>
+    <div class="scan-frame"></div>
+   </div>
+   <div class="camera-controls">
+    <button class="primary" onclick="startCamera()">Start Camera</button>
+    <button class="secondary" onclick="switchCamera()">Switch</button>
+   </div>
+   <div class="camera-controls">
+    <button class="secondary" onclick="toggleTorch()" id="flashButton">Flashlight</button>
+    <button class="secondary" onclick="stopCamera()">Stop camera</button>
+   </div>
+   <div class="status" id="cameraStatus">Back camera preferred</div>
+   <input type="file" id="qrFile" accept="image/*" hidden onchange="scanImageFile(event)">
+   <button class="secondary" style="width:100%;margin-top:12px" onclick="document.getElementById('qrFile').click()">Choose QR image from gallery</button>
+  </div>
+ </section>
+
+ <section id="payPage" class="hidden">
+  <div class="card">
+   <div class="section-title">Send demo payment</div>
+   <label class="muted">UPI ID or mobile number</label>
+   <input id="upi" placeholder="example@upi">
+   <label class="muted">Amount (₹)</label>
+   <input id="payAmount" type="number" min="1" placeholder="Enter amount">
+   <label class="muted">Recipient name</label>
+   <input id="recipient" placeholder="Enter recipient name">
+   <button class="primary" onclick="previewPayment()">Continue</button>
+  </div>
+ </section>
+
+ <section id="historyPage" class="hidden">
+  <div class="card">
+   <div class="section-title">Transaction history</div>
+   <div id="allTransactions"><div class="muted">No transactions yet.</div></div>
+  </div>
+ </section>
+
+ <section id="settingsPage" class="hidden">
+  <div class="card">
+   <div class="section-title">Settings</div>
+   <p class="muted">VioletPay Premium Demo</p>
+   <button class="secondary" style="width:100%" onclick="resetDemo()">Reset demo wallet and history</button>
+   <p class="muted" style="margin-top:15px">This app does not connect to banks, UPI networks or SMS services.</p>
+  </div>
+ </section>
+</main>
+
+<nav>
+ <button class="active" onclick="showPage('homePage',this)"><span>⌂</span>Home</button>
+ <button onclick="openScanner(this)"><span>▦</span>Scan</button>
+ <button onclick="showPage('historyPage',this)"><span>◷</span>History</button>
+ <button onclick="showPage('settingsPage',this)"><span>⚙</span>Settings</button>
+</nav>
+
+<div id="paymentModal" class="modal hidden">
+ <div class="modal-card">
+  <div class="section-title">Confirm demo payment</div>
+  <div id="previewDetails" class="muted"></div>
+  <input id="demoPin" type="password" inputmode="numeric" maxlength="4" placeholder="Enter demo PIN (1234)">
+  <button class="primary" onclick="completePayment()">Confirm demo payment</button>
+  <button class="secondary" style="width:100%;margin-top:9px" onclick="closeModal()">Cancel</button>
+ </div>
+</div>
+
+<div id="successModal" class="modal hidden">
+ <div class="modal-card success-wrap">
+  <div class="success-circle">✓</div>
+  <div class="success-title">Demo payment successful</div>
+  <div class="amount-big" id="successAmount">₹0</div>
+  <div class="muted" id="successTo"></div>
+  <div class="receipt" id="receipt"></div>
+  <button class="primary" onclick="closeSuccess()">Done</button>
+  <button class="secondary" style="width:100%;margin-top:9px" onclick="copyReceipt()">Copy demo receipt</button>
+ </div>
+</div>
+
+<script>
+let wallet = Number(localStorage.getItem("vp_wallet") || 430);
+let transactions = JSON.parse(localStorage.getItem("vp_transactions") || "[]");
+let currentPayment = null;
+let cameraStream = null;
+let facing = "environment";
+let torchOn = false;
+let detector = null;
+let scanTimer = null;
+let scanning = false;
+let scanBusy = false;
+let lastReceipt = "";
+
+const video = document.getElementById("video");
+const cameraStatus = document.getElementById("cameraStatus");
+const cameraMessage = document.getElementById("cameraMessage");
+
+function saveData(){
+ localStorage.setItem("vp_wallet",wallet);
+ localStorage.setItem("vp_transactions",JSON.stringify(transactions));
+}
+function money(n){return "₹"+Number(n).toFixed(2)}
+function updateUI(){
+ document.getElementById("balance").textContent=money(wallet);
+ renderTransactions();
+}
+function showPage(id,button){
+ stopCamera();
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ else{
+  const index={homePage:0,scannerPage:1,historyPage:2,settingsPage:3,payPage:0}[id];
+  document.querySelectorAll("nav button")[index]?.classList.add("active");
+ }
+}
+function openScanner(button){
+ showPage("scannerPage",button);
+ startCamera();
+}
+function toast(message){
+ const el=document.createElement("div");
+ el.className="toast";el.textContent=message;
+ document.body.appendChild(el);
+ setTimeout(()=>el.remove(),2500);
+}
+function renderTransactions(){
+ const html=transactions.length?transactions.map(t=>`
+ <div class="transaction">
+  <div><div class="tx-name">${escapeHTML(t.name)}</div>
+  <div class="tx-sub">${escapeHTML(t.date)} · DEMO</div></div>
+  <div class="tx-amount">−${money(t.amount)}</div>
+ </div>`).join(""):'<div class="muted">No transactions yet.</div>';
+ document.getElementById("recentTransactions").innerHTML=html;
+ document.getElementById("allTransactions").innerHTML=html;
+}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+/* CAMERA: robust rear-camera selection */
+async function getCameraStream(){
+ const constraintsList=[
+  {audio:false,video:{facingMode:{exact:facing},width:{ideal:1280},height:{ideal:720}}},
+  {audio:false,video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720}}},
+  {audio:false,video:true}
+ ];
+ let lastError;
+ for(const constraints of constraintsList){
+  try{
+   const stream=await navigator.mediaDevices.getUserMedia(constraints);
+   if(facing==="environment"){
+    const track=stream.getVideoTracks()[0];
+    const label=(track.label||"").toLowerCase();
+    if(label.includes("front")||label.includes("user")){
+     stream.getTracks().forEach(t=>t.stop());
+     continue;
+    }
+   }
+   return stream;
+  }catch(error){lastError=error;}
+ }
+ throw lastError||new Error("Camera unavailable");
+}
+
+async function startCamera(){
+ if(!navigator.mediaDevices?.getUserMedia){
+  cameraStatus.textContent="Camera API unavailable. Open this page in Chrome using HTTPS.";
+  return;
+ }
+ stopCamera();
+ cameraMessage.textContent="Requesting camera permission…";
+ cameraMessage.classList.remove("hidden");
+ cameraStatus.textContent="Starting back camera…";
+ try{
+  cameraStream=await getCameraStream();
+  video.srcObject=cameraStream;
+  video.classList.remove("hidden");
+  await video.play();
+  cameraMessage.classList.add("hidden");
+  cameraStatus.textContent="Camera active · Point at a QR code";
+  try{
+   if("BarcodeDetector" in window){
+    const supported=await BarcodeDetector.getSupportedFormats();
+    if(supported.includes("qr_code")) detector=new BarcodeDetector({formats:["qr_code"]});
+    else detector=null;
+   }else detector=null;
+  }catch(e){detector=null;}
+  if(detector)startScanning();
+  else cameraStatus.textContent="Camera active · QR detection unavailable in this browser";
+  updateFlashButton();
+ }catch(error){
+  video.classList.add("hidden");
+  cameraMessage.classList.remove("hidden");
+  cameraMessage.textContent="Unable to open camera. Check browser permission and try again.";
+  cameraStatus.textContent=error.name==="NotAllowedError"?"Camera permission denied. Allow camera access in browser settings.":error.name==="NotFoundError"?"No camera found on this device.":"Camera error: "+error.message;
+ }
+}
+function stopCamera(){
+ scanning=false;
+ scanBusy=false;
+ if(scanTimer){clearTimeout(scanTimer);scanTimer=null;}
+ if(cameraStream){
+  cameraStream.getTracks().forEach(track=>track.stop());
+  cameraStream=null;
+ }
+ video.pause();
+ video.srcObject=null;
+ video.classList.add("hidden");
+ torchOn=false;
+ updateFlashButton();
+}
+async function switchCamera(){
+ facing=facing==="environment"?"user":"environment";
+ cameraStatus.textContent=facing==="environment"?"Switching to back camera…":"Switching to front camera…";
+ await startCamera();
+}
+function updateFlashButton(){
+ const btn=document.getElementById("flashButton");
+ const track=cameraStream?.getVideoTracks()[0];
+ const caps=track?.getCapabilities?.();
+ btn.disabled=!(caps&&caps.torch);
+ btn.style.opacity=btn.disabled?".45":"1";
+ btn.textContent=torchOn?"Flashlight ON":"Flashlight";
+}
+async function toggleTorch(){
+ const track=cameraStream?.getVideoTracks()[0];
+ if(!track)return;
+ const caps=track.getCapabilities?.();
+ if(!caps?.torch){toast("Flashlight not supported by this camera");return;}
+ try{
+  torchOn=!torchOn;
+  await track.applyConstraints({advanced:[{torch:torchOn}]});
+  updateFlashButton();
+ }catch(e){torchOn=false;toast("Flashlight unavailable on this device");}
+}
+
+/* QR detection */
+function startScanning(){
+ if(!detector||scanning)return;
+ scanning=true;
+ async function scan(){
+  if(!scanning||!cameraStream)return;
+  if(!scanBusy&&video.readyState>=2){
+   scanBusy=true;
+   try{
+    const codes=await detector.detect(video);
+    if(codes.length){
+     const value=codes[0].rawValue;
+     scanning=false;
+     stopCamera();
+     handleQR(value);
+     return;
+    }
+   }catch(e){}
+   scanBusy=false;
+  }
+  if(scanning)scanTimer=setTimeout(scan,250);
+ }
+ scan();
+}
+function handleQR(value){
+ let upiId="";
+ let name="";
+ try{
+  const url=new URL(value);
+  if(url.protocol==="upi:"){
+   upiId=url.searchParams.get("pa")||"";
+   name=url.searchParams.get("pn")||"";
+  }else if(value.includes("@")){
+   upiId=value.trim();
+  }
+ }catch(e){
+  if(value.includes("@"))upiId=value.trim();
+ }
+ if(!upiId){
+  toast("QR detected, but no UPI ID was found");
+  return;
+ }
+ document.getElementById("upi").value=upiId;
+ document.getElementById("recipient").value=name;
+ showPage("payPage");
+ toast("QR details added to demo payment");
+}
+async function scanImageFile(event){
+ const file=event.target.files[0];
+ if(!file)return;
+ if(!("BarcodeDetector" in window)){
+  toast("QR image detection is not supported in this browser");
+  return;
+ }
+ try{
+  const image=await createImageBitmap(file);
+  const imageDetector=new BarcodeDetector({formats:["qr_code"]});
+  const codes=await imageDetector.detect(image);
+  if(codes.length)handleQR(codes[0].rawValue);
+  else toast("No QR code found in image");
+ }catch(e){toast("Unable to read this QR image");}
+ event.target.value="";
+}
+
+/* DEMO PAYMENT */
+function previewPayment(){
+ const upi=document.getElementById("upi").value.trim();
+ const amount=Number(document.getElementById("payAmount").value);
+ const name=document.getElementById("recipient").value.trim()||upi;
+ if(!upi||!Number.isFinite(amount)||amount<=0){toast("Enter a valid UPI ID and amount");return;}
+ if(amount>wallet){toast("Insufficient demo wallet balance");return;}
+ currentPayment={upi,amount,name};
+ document.getElementById("previewDetails").innerHTML=
+  "Recipient: <b>"+escapeHTML(name)+"</b><br>UPI ID: "+escapeHTML(upi)+"<br>Amount: <b>"+money(amount)+"</b><br><br>This is a simulated transaction.";
+ document.getElementById("demoPin").value="";
+ document.getElementById("paymentModal").classList.remove("hidden");
+}
+function closeModal(){document.getElementById("paymentModal").classList.add("hidden");}
+function completePayment(){
+ if(document.getElementById("demoPin").value!=="1234"){
+  toast("Incorrect demo PIN. Use 1234.");return;
+ }
+ if(!currentPayment)return;
+ wallet-=currentPayment.amount;
+ const tx={
+  name:currentPayment.name,
+  upi:currentPayment.upi,
+  amount:currentPayment.amount,
+  date:new Date().toLocaleString(),
+  ref:"VPDEMO"+Date.now()
+ };
+ transactions.unshift(tx);
+ saveData();
+ updateUI();
+ closeModal();
+ showSuccess(tx);
+}
+function showSuccess(tx){
+ document.getElementById("successAmount").textContent=money(tx.amount);
+ document.getElementById("successTo").textContent="Demo payment to "+tx.name;
+ lastReceipt=
+  "VioletPay DEMO: "+money(tx.amount)+" simulated payment to "+tx.name+
+  " ("+tx.upi+"). Reference: "+tx.ref+". No real money was transferred.";
+ document.getElementById("receipt").textContent=
+  "Status: DEMO SUCCESS<br>Recipient: "+escapeHTML(tx.name)+
+  "<br>UPI ID: "+escapeHTML(tx.upi)+
+  "<br>Amount: "+money(tx.amount)+
+  "<br>Reference: "+tx.ref+
+  "<br><b>Simulation only — no real transfer.</b>";
+ document.getElementById("successModal").classList.remove("hidden");
+}
+function closeSuccess(){
+ document.getElementById("successModal").classList.add("hidden");
+ showPage("homePage");
+}
+async function copyReceipt(){
+ try{await navigator.clipboard.writeText(lastReceipt);toast("Demo receipt copied");}
+ catch(e){toast("Clipboard unavailable");}
+}
+function resetDemo(){
+ if(!confirm("Reset demo wallet and transaction history?"))return;
+ wallet=430;transactions=[];saveData();updateUI();toast("Demo data reset");
+}
+updateUI();
+</script>
+</body>
+</html>
