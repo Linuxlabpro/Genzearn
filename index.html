@@ -1,0 +1,452 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#f5f1fa">
+<title>VioletPay Premium</title>
+
+<style>
+*{box-sizing:border-box}
+:root{
+--p:#6424b5;--p2:#914be0;
+--bg:#f5f1fa;--ink:#292438;--muted:#888198
+}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}
+main{padding:17px 15px 100px}
+.panel{background:white;border-radius:20px;padding:17px;margin-bottom:15px;box-shadow:0 5px 22px #28104b0b}
+h3{font-size:16px;margin:0 0 15px}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.action{cursor:pointer}
+.circle{height:53px;width:53px;border-radius:19px;background:#f0e5ff;color:var(--p);display:grid;place-items:center;font-size:23px;margin:auto auto 8px}
+.action small{font-size:11px;font-weight:600}
+.row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid #f0edf4;gap:8px}
+.row:last-child{border:0}
+.muted{color:var(--muted);font-size:12px}
+input,textarea{width:100%;padding:15px;border:1px solid #e6ddec;border-radius:13px;margin:8px 0 13px;font-size:15px;outline:none;font-family:Arial}
+button{border:0;background:var(--p);color:white;border-radius:13px;padding:14px;width:100%;font-size:15px;font-weight:700;cursor:pointer}
+button.secondary{background:#f0e5ff;color:var(--p)}
+button.dark{background:#292438}
+.screen{display:none}
+.screen.active{display:block}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:11px 4px calc(11px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #0000000b;z-index:10}
+nav div{text-align:center;font-size:10px;color:var(--muted);cursor:pointer;min-width:50px}
+nav b{display:block;font-size:21px;margin-bottom:4px}
+nav .selected{color:var(--p)}
+.tag{display:inline-block;background:#f0e5ff;color:#6829ac;padding:6px 10px;border-radius:20px;font-size:10px}
+input:focus,textarea:focus{border-color:#9861d5}
+.hero{background:linear-gradient(130deg,#6926b6,#a25be9);border-radius:19px;color:white;padding:20px;margin-bottom:15px}
+.hero h2{margin:0 0 8px}
+.quickgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick{padding:15px;background:#f8f4fc;border-radius:15px;cursor:pointer}
+.quick strong{display:block;margin-top:9px;font-size:13px}
+.camera-box{background:#171321;border-radius:20px;overflow:hidden;position:relative;min-height:240px;display:grid;place-items:center}
+#camera{width:100%;height:260px;object-fit:cover;display:none}
+.frame{position:absolute;width:65%;height:65%;border:2px solid #c58cff;border-radius:17px;pointer-events:none}
+.receipt{text-align:center;padding:20px 5px}
+.success-circle{width:95px;height:95px;border-radius:50%;background:#e9dcff;margin:15px auto;display:grid;place-items:center;position:relative;animation:pop .55s ease-out}
+.success-circle:before{content:"";position:absolute;inset:-9px;border:2px solid #a77add;border-radius:50%;animation:ring 1.6s infinite}
+.tick{font-size:48px;color:#6424b5;animation:tick .5s .3s both}
+@keyframes pop{0%{transform:scale(.2);opacity:0}80%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes ring{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.45);opacity:0}}
+@keyframes tick{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.receipt-amount{font-size:35px;font-weight:800;margin:18px}
+</style>
+</head>
+
+<body>
+<main>
+
+<section class="screen active" id="home">
+ <div class="hero">
+  <h2>Payments made simple.</h2>
+  <p style="font-size:12px;opacity:.85">Your personal payment workspace</p>
+  <span class="tag">LOCAL DEMO MODE</span>
+ </div>
+
+ <div class="panel">
+  <div class="actions">
+   <div class="action" onclick="show('scan')"><div class="circle">▦</div><small>Scan QR</small></div>
+   <div class="action" onclick="show('pay')"><div class="circle">↗</div><small>Pay UPI</small></div>
+   <div class="action" onclick="show('history')"><div class="circle">◷</div><small>History</small></div>
+   <div class="action" onclick="show('contacts')"><div class="circle">♙</div><small>Contacts</small></div>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>Explore services</h3>
+  <div class="quickgrid">
+   <div class="quick" onclick="show('scan')">▦<strong>QR Scanner</strong><small class="muted">Camera & gallery</small></div>
+   <div class="quick" onclick="show('history')">◷<strong>Transactions</strong><small class="muted">All records</small></div>
+   <div class="quick" onclick="show('sms')">✉<strong>SMS Center</strong><small class="muted">Write your message</small></div>
+   <div class="quick" onclick="show('profile')">⚙<strong>Settings</strong><small class="muted">App preferences</small></div>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>Recent activity</h3>
+  <div id="recent" class="muted">No recent activity</div>
+ </div>
+</section>
+
+<section class="screen" id="scan">
+ <div class="panel">
+  <h3>QR Scanner</h3>
+  <div class="camera-box">
+   <video id="camera" autoplay playsinline></video>
+   <div class="frame" id="frame" style="display:none"></div>
+   <div id="placeholder" style="color:white;text-align:center">
+    <div style="font-size:55px">▦</div>
+    <p>Scan QR code</p>
+   </div>
+  </div>
+  <p id="scanstatus" class="muted">Camera is off</p>
+  <button onclick="startScanner()">Start camera</button>
+  <button class="secondary" style="margin-top:8px" onclick="switchCamera()">Switch camera</button>
+  <button class="dark" style="margin-top:8px" onclick="stopScanner()">Stop camera</button>
+  <h3 style="margin-top:22px">Gallery QR</h3>
+  <input type="file" id="qrfile" accept="image/*">
+  <div id="qrresult" class="muted"></div>
+ </div>
+</section>
+
+<section class="screen" id="pay">
+ <div class="panel">
+  <h3>UPI payment preview</h3>
+  <label class="muted">Recipient UPI ID</label>
+  <input id="upi" placeholder="name@upi">
+  <label class="muted">Amount</label>
+  <input id="money" type="number" min="1" placeholder="₹ 0.00">
+  <label class="muted">Payment note</label>
+  <input id="note" placeholder="Add a note">
+  <button onclick="makePayment()">Create demo record</button>
+ </div>
+</section>
+
+<section class="screen" id="history">
+ <div class="panel">
+  <h3>Transaction history</h3>
+  <input id="search" placeholder="Search UPI ID or reference..." oninput="render()">
+  <div id="allhistory" class="muted">No transactions</div>
+ </div>
+</section>
+
+<section class="screen" id="success">
+ <div class="panel receipt">
+  <span class="tag">LOCAL DEMO TRANSACTION</span>
+  <div class="success-circle"><div class="tick">✓</div></div>
+  <h2>Record created!</h2>
+  <div class="muted">VioletPay local receipt</div>
+  <div class="receipt-amount" id="ramount">₹0</div>
+  <p id="rupi"></p>
+  <div class="row"><span>Reference ID</span><b id="rref"></b></div>
+  <div class="row"><span>Date</span><b id="rdate"></b></div>
+  <p class="muted">Locally generated demo record. No bank transfer has been verified.</p>
+
+  <button onclick="openSMS()">✉ Open SMS App</button>
+  <button class="secondary" style="margin-top:9px" onclick="shareReceipt()">SMS Center</button>
+  <button class="dark" style="margin-top:9px" onclick="show('home')">Home</button>
+ </div>
+</section>
+
+<section class="screen" id="notifications">
+ <div class="panel">
+  <h3>Notifications</h3>
+  <div id="notice" class="muted">No notifications yet</div>
+  <button class="secondary" onclick="playBell()">Test notification sound ♫</button>
+ </div>
+</section>
+
+<section class="screen" id="sms">
+ <div class="panel">
+  <h3>SMS Center</h3>
+  <label class="muted">Mobile number</label>
+  <input id="mobile" type="tel" placeholder="Mobile number">
+  <label class="muted">Write your SMS</label>
+  <textarea id="smsbody" style="height:145px" placeholder="Type your own message here..."></textarea>
+  <button onclick="openSMS()">Open messaging app</button>
+  <p class="muted">Your message will open in the phone's messaging app for review.</p>
+ </div>
+</section>
+
+<section class="screen" id="contacts">
+ <div class="panel">
+  <h3>Quick recipient</h3>
+  <input id="contactupi" placeholder="Recipient UPI ID">
+  <button onclick="selectContact()">Continue</button>
+ </div>
+</section>
+
+<section class="screen" id="profile">
+ <div class="panel">
+  <h3>Settings</h3>
+  <div class="row"><span>App name</span><b>VioletPay</b></div>
+  <div class="row"><span>Version</span><b>Premium 2.0</b></div>
+  <div class="row"><span>Sound</span><b>Enabled</b></div>
+  <div class="row"><span>QR scanner</span><b>Camera</b></div>
+  <div class="row"><span>Bank connection</span><b>Not connected</b></div>
+  <button class="secondary" onclick="clearHistory()">Clear local records</button>
+ </div>
+</section>
+
+</main>
+
+<nav>
+ <div class="selected" onclick="show('home',this)"><b>⌂</b>Home</div>
+ <div onclick="show('scan',this)"><b>▦</b>Scan</div>
+ <div onclick="show('history',this)"><b>◷</b>History</div>
+ <div onclick="show('profile',this)"><b>☻</b>Profile</div>
+</nav>
+
+<script>
+let records=[];
+let current=null;
+let stream=null;
+let timer=null;
+let detector=null;
+let facing="environment";
+let audioContext=null;
+
+function show(id,el){
+ stopScanner();
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ if(el){
+  document.querySelectorAll("nav div").forEach(n=>n.classList.remove("selected"));
+  el.classList.add("selected");
+ }
+}
+
+function playBell(){
+ try{
+  audioContext ||= new (window.AudioContext||window.webkitAudioContext)();
+  if(audioContext.state==="suspended")audioContext.resume();
+  [880,1175].forEach((frequency,i)=>{
+   let osc=audioContext.createOscillator();
+   let gain=audioContext.createGain();
+   osc.type="sine";
+   osc.frequency.value=frequency;
+   gain.gain.setValueAtTime(.001,audioContext.currentTime+i*.13);
+   gain.gain.exponentialRampToValueAtTime(.15,audioContext.currentTime+i*.13+.025);
+   gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+i*.13+.35);
+   osc.connect(gain);
+   gain.connect(audioContext.destination);
+   osc.start(audioContext.currentTime+i*.13);
+   osc.stop(audioContext.currentTime+i*.13+.4);
+  });
+ }catch(e){}
+}
+
+function vibrate(){
+ if(navigator.vibrate)navigator.vibrate([80,40,100]);
+}
+
+function extractMobile(upi){
+ let prefix=upi.split("@")[0];
+ let match=prefix.match(/(?:91)?([6-9]\d{9})$/);
+ return match?match[1]:"";
+}
+
+async function startScanner(){
+ try{
+  stopScanner();
+  if(!("BarcodeDetector" in window)){
+   document.getElementById("scanstatus").textContent="This browser does not support built-in QR detection.";
+   return;
+  }
+  detector=new BarcodeDetector({formats:["qr_code"]});
+  stream=await navigator.mediaDevices.getUserMedia({
+   video:{facingMode:facing,width:{ideal:1280},height:{ideal:720}},
+   audio:false
+  });
+  let v=document.getElementById("camera");
+  v.srcObject=stream;
+  v.style.display="block";
+  await v.play();
+  document.getElementById("placeholder").style.display="none";
+  document.getElementById("frame").style.display="block";
+  document.getElementById("scanstatus").textContent="Camera active";
+  timer=setInterval(scanFrame,450);
+ }catch(e){
+  document.getElementById("scanstatus").textContent="Camera error: "+e.message;
+ }
+}
+
+async function scanFrame(){
+ let v=document.getElementById("camera");
+ if(!detector||!v.videoWidth)return;
+ try{
+  let codes=await detector.detect(v);
+  if(codes.length){
+   stopScanner();
+   processQR(codes[0].rawValue);
+  }
+ }catch(e){}
+}
+
+function stopScanner(){
+ if(timer){clearInterval(timer);timer=null;}
+ if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}
+ let v=document.getElementById("camera");
+ if(v){v.srcObject=null;v.style.display="none";}
+ let p=document.getElementById("placeholder");
+ if(p)p.style.display="block";
+ let f=document.getElementById("frame");
+ if(f)f.style.display="none";
+}
+
+async function switchCamera(){
+ facing=facing==="environment"?"user":"environment";
+ if(stream)await startScanner();
+}
+
+function processQR(value){
+ document.getElementById("qrresult").textContent="QR detected";
+ try{
+  let u=new URL(value);
+  if(u.protocol==="upi:"){
+   let pa=u.searchParams.get("pa");
+   let am=u.searchParams.get("am");
+   if(pa&&pa.includes("@")){
+    document.getElementById("upi").value=pa;
+
+    let mobile=extractMobile(pa);
+    if(mobile){
+     document.getElementById("mobile").value=mobile;
+    }
+
+    if(am&&Number(am)>0){
+     document.getElementById("money").value=am;
+    }
+
+    document.getElementById("qrresult").textContent=
+    mobile?"UPI ID and mobile number detected.":"UPI ID detected. Mobile number unavailable.";
+
+    show("pay");
+    return;
+   }
+  }
+ }catch(e){}
+ document.getElementById("qrresult").textContent=
+ "QR detected, but no recognized UPI address was found.";
+}
+
+document.getElementById("qrfile").addEventListener("change",async e=>{
+ let file=e.target.files[0];
+ if(!file)return;
+ try{
+  if(!("BarcodeDetector" in window))throw Error("QR detection unsupported in this browser");
+  detector=new BarcodeDetector({formats:["qr_code"]});
+  let bitmap=await createImageBitmap(file);
+  let result=await detector.detect(bitmap);
+  if(result.length)processQR(result[0].rawValue);
+  else alert("No QR code found");
+ }catch(err){alert(err.message);}
+});
+
+function makePayment(){
+ let upi=document.getElementById("upi").value.trim();
+ let amount=Number(document.getElementById("money").value);
+ let note=document.getElementById("note").value.trim();
+
+ if(!upi.includes("@")||!amount||amount<=0){
+  alert("Enter a valid UPI ID and amount");
+  return;
+ }
+
+ let extracted=extractMobile(upi);
+ if(extracted){
+  document.getElementById("mobile").value=extracted;
+ }
+
+ current={
+  id:"VP-DEMO-"+Date.now(),
+  upi,amount,note,
+  date:new Date().toLocaleString()
+ };
+
+ records.unshift(current);
+ render();
+
+ document.getElementById("ramount").textContent="₹"+amount.toFixed(2);
+ document.getElementById("rupi").textContent="Recipient: "+upi;
+ document.getElementById("rref").textContent=current.id;
+ document.getElementById("rdate").textContent=current.date;
+
+ document.getElementById("notice").textContent=
+ "New local demo record: ₹"+amount.toFixed(2)+" · "+upi;
+
+ show("success");
+ playBell();
+ vibrate();
+}
+
+function render(){
+ let q=(document.getElementById("search")?.value||"").toLowerCase();
+ let list=records.filter(t=>(t.upi+t.id).toLowerCase().includes(q));
+
+ let html=list.map(t=>`
+ <div class="row">
+ <div>
+ <b>${escapeHTML(t.upi)}</b>
+ <div class="muted">${escapeHTML(t.date)}</div>
+ <span class="tag">Demo record</span>
+ </div>
+ <b>₹${t.amount.toFixed(2)}</b>
+ </div>`).join("");
+
+ document.getElementById("recent").innerHTML=html||"No recent activity";
+ document.getElementById("allhistory").innerHTML=html||"No transactions found";
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function selectContact(){
+ let v=document.getElementById("contactupi").value.trim();
+ if(!v.includes("@"))return alert("Enter a valid UPI ID");
+ document.getElementById("upi").value=v;
+ let mobile=extractMobile(v);
+ if(mobile)document.getElementById("mobile").value=mobile;
+ show("pay");
+}
+
+function shareReceipt(){
+ if(current){
+  let mobile=extractMobile(current.upi);
+  if(mobile)document.getElementById("mobile").value=mobile;
+ }
+ document.getElementById("smsbody").value="";
+ show("sms");
+}
+
+function openSMS(){
+ let n=document.getElementById("mobile").value.trim();
+ if(!/^[6-9]\d{9}$/.test(n)){
+  alert("No valid mobile number found. Enter it manually.");
+  show("sms");
+  return;
+ }
+
+ let message=document.getElementById("smsbody").value;
+ let url="sms:"+n+"?body="+encodeURIComponent(message);
+ window.location.href=url;
+}
+
+function clearHistory(){
+ if(confirm("Delete all local records?")){
+  records=[];
+  current=null;
+  render();
+  document.getElementById("notice").textContent="No notifications yet";
+ }
+}
+
+window.addEventListener("pagehide",stopScanner);
+</script>
+</body>
+</html>
