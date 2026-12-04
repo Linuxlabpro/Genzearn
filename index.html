@@ -1,0 +1,1405 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#07864c">
+<title>VioletPay Emerald</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--g:#07864c;
+--g2:#10a765;
+--g3:#36cf87;
+--bg:#f3f8f4;
+--white:#fff;
+--ink:#17251c;
+--muted:#819087;
+--line:#e5eee7;
+--light:#eaf8ef;
+}
+body{
+font-family:Arial,sans-serif;
+background:var(--bg);
+color:var(--ink);
+}
+button,input{font:inherit}
+button{border:0;cursor:pointer}
+.app{
+max-width:480px;
+min-height:100vh;
+margin:auto;
+padding-bottom:95px;
+overflow:hidden;
+}
+header{
+background:linear-gradient(140deg,#045d36,#07864c,#16b56e);
+color:white;
+padding:22px 20px 32px;
+border-radius:0 0 30px 30px;
+box-shadow:0 12px 30px #07864c25;
+}
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+.brand{
+font-size:23px;
+font-weight:900;
+display:flex;
+align-items:center;
+gap:10px;
+}
+.logo{
+width:40px;height:40px;
+border-radius:14px;
+display:grid;place-items:center;
+background:#ffffff25;
+font-size:22px;
+border:1px solid #ffffff35;
+}
+.top button{
+background:#ffffff20;
+color:white;
+padding:11px;
+border-radius:12px;
+font-size:17px;
+}
+.preview-tag{
+display:inline-block;
+margin-top:18px;
+padding:7px 12px;
+border-radius:30px;
+background:#ffffff20;
+font-size:10px;
+letter-spacing:1px;
+font-weight:bold;
+}
+.balance-label{
+margin-top:19px;
+font-size:13px;
+color:#d8f5e3;
+}
+.balance{
+font-size:37px;
+font-weight:900;
+margin-top:5px;
+}
+.account{
+font-size:10px;
+color:#d5f4e2;
+margin-top:7px;
+}
+main{padding:0 16px}
+.page{display:none}
+.page.active{display:block;animation:pageIn .3s ease}
+@keyframes pageIn{
+from{opacity:0;transform:translateY(8px)}
+to{opacity:1;transform:translateY(0)}
+}
+.quick{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+margin-top:-4px;
+}
+.quick button{
+background:white;
+border-radius:17px;
+padding:14px 3px;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:9px;
+font-size:11px;
+font-weight:800;
+color:var(--ink);
+box-shadow:0 5px 18px #153e2010;
+}
+.quick-icon{
+width:44px;height:44px;
+border-radius:15px;
+background:var(--light);
+color:var(--g);
+display:grid;
+place-items:center;
+font-size:22px;
+}
+.card{
+background:white;
+border:1px solid var(--line);
+border-radius:21px;
+padding:17px;
+margin-top:16px;
+box-shadow:0 5px 20px #183c2108;
+}
+.card-head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:14px;
+}
+.card-title{font-size:15px;font-weight:900}
+.muted{font-size:12px;color:var(--muted);line-height:1.6}
+.promo{
+margin-top:17px;
+padding:20px;
+border-radius:21px;
+color:white;
+background:linear-gradient(120deg,#075b38,#078c52,#16ad70);
+position:relative;
+overflow:hidden;
+}
+.promo:after{
+content:"";
+position:absolute;
+width:150px;height:150px;
+border:25px solid #ffffff12;
+border-radius:50%;
+right:-45px;top:-50px;
+}
+.promo h3{font-size:18px;margin-bottom:8px}
+.promo p{font-size:12px;color:#d7f4e3;line-height:1.6}
+.promo button{
+margin-top:15px;
+background:white;
+color:var(--g);
+padding:12px 17px;
+border-radius:11px;
+font-weight:900;
+position:relative;z-index:1;
+}
+.link{background:none;color:var(--g);font-size:12px;font-weight:800}
+.transaction{
+display:flex;
+align-items:center;
+gap:12px;
+padding:13px 0;
+border-bottom:1px solid var(--line);
+}
+.transaction:last-child{border:0}
+.tx-icon{
+width:43px;height:43px;
+border-radius:15px;
+background:var(--light);
+color:var(--g);
+display:grid;
+place-items:center;
+font-size:20px;
+}
+.tx-info{flex:1;min-width:0}
+.tx-name{
+font-size:13px;font-weight:800;
+overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.tx-date{font-size:10px;color:var(--muted);margin-top:5px}
+.tx-amount{font-size:13px;font-weight:900;text-align:right}
+.tx-status{font-size:9px;color:var(--g);text-align:right;margin-top:4px}
+.empty{text-align:center;padding:27px;color:var(--muted);font-size:12px}
+.empty div{font-size:34px;margin-bottom:9px}
+.notice{
+padding:12px;
+border-radius:13px;
+background:#f0f7f2;
+color:#54705e;
+font-size:11px;
+line-height:1.6;
+margin-top:14px;
+}
+.preview-disclaimer{
+margin-top:13px;
+background:#fff7e6;
+color:#85601b;
+padding:11px;
+border-radius:11px;
+font-size:10px;
+line-height:1.6;
+}
+.bottom-nav{
+position:fixed;
+bottom:0;left:50%;
+transform:translateX(-50%);
+width:100%;max-width:480px;
+background:#ffffffed;
+backdrop-filter:blur(18px);
+border-top:1px solid var(--line);
+display:grid;
+grid-template-columns:repeat(4,1fr);
+padding:11px 8px calc(11px + env(safe-area-inset-bottom));
+z-index:10;
+}
+.nav-btn{
+background:none;
+color:#89958d;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:5px;
+font-size:10px;
+font-weight:800;
+}
+.nav-btn.active{color:var(--g)}
+.nav-icon{font-size:21px}
+.page-head{
+display:flex;
+align-items:center;
+gap:12px;
+padding:20px 0 5px;
+}
+.back{
+width:39px;height:39px;
+border-radius:13px;
+background:white;
+font-size:24px;
+color:var(--g);
+}
+.page-title{font-size:20px;font-weight:900}
+.btn{
+width:100%;
+padding:15px;
+border-radius:14px;
+background:linear-gradient(135deg,#07864c,#12ad69);
+color:white;
+font-size:14px;
+font-weight:900;
+box-shadow:0 7px 18px #07864c25;
+transition:.2s;
+}
+.btn:active{transform:scale(.97)}
+.btn-light{background:var(--light);color:var(--g);box-shadow:none}
+.field{margin-top:16px}
+.field label{
+font-size:12px;font-weight:800;
+display:block;margin-bottom:8px;
+}
+.field input{
+width:100%;
+border:1px solid var(--line);
+border-radius:13px;
+padding:14px;
+background:#fbfdfb;
+outline:none;
+color:var(--ink);
+}
+.field input:focus{
+border-color:var(--g);
+box-shadow:0 0 0 3px #10a76515;
+}
+
+/* SCANNER */
+.scanner-card{padding:12px}
+.camera-box{
+height:420px;
+border-radius:19px;
+background:radial-gradient(circle at center,#142b20,#030906 75%);
+position:relative;
+overflow:hidden;
+display:grid;
+place-items:center;
+border:1px solid #1d4930;
+}
+#video{
+width:100%;height:100%;
+object-fit:cover;
+position:absolute;inset:0;
+}
+.camera-message{
+z-index:2;color:white;
+text-align:center;
+padding:22px;
+line-height:1.7;
+background:#07140dcc;
+border-radius:16px;
+}
+.scan-frame{
+position:absolute;
+width:245px;height:245px;
+z-index:3;pointer-events:none;
+background:
+linear-gradient(#3aff9d,#3aff9d) left top/40px 4px no-repeat,
+linear-gradient(#3aff9d,#3aff9d) left top/4px 40px no-repeat,
+linear-gradient(#3aff9d,#3aff9d) right top/40px 4px no-repeat,
+linear-gradient(#3aff9d,#3aff9d) right top/4px 40px no-repeat,
+linear-gradient(#3aff9d,#3aff9d) left bottom/40px 4px no-repeat,
+linear-gradient(#3aff9d,#3aff9d) left bottom/4px 40px no-repeat,
+linear-gradient(#3aff9d,#3aff9d) right bottom/40px 4px no-repeat,
+linear-gradient(#3aff9d,#3aff9d) right bottom/4px 40px no-repeat;
+filter:drop-shadow(0 0 8px #19ed87);
+animation:frameGlow 2s infinite alternate;
+}
+@keyframes frameGlow{
+from{filter:drop-shadow(0 0 3px #18d879)}
+to{filter:drop-shadow(0 0 15px #18d879)}
+}
+.scan-line{
+position:absolute;
+left:8px;right:8px;
+height:2px;top:50%;
+background:linear-gradient(90deg,transparent,#43ffac,#fff,#43ffac,transparent);
+box-shadow:0 0 15px #19f58d;
+animation:laser 2s ease-in-out infinite alternate;
+}
+@keyframes laser{
+from{transform:translateY(-110px)}
+to{transform:translateY(110px)}
+}
+.scanner-controls{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:9px;margin-top:13px;
+}
+.scanner-controls button{
+background:var(--light);
+color:var(--g);
+padding:13px 4px;
+border-radius:12px;
+font-size:11px;font-weight:900;
+}
+.scanner-controls .primary{background:var(--g);color:white}
+.scan-status{
+text-align:center;margin-top:12px;
+font-size:11px;color:var(--muted);line-height:1.5;
+}
+.result-box{
+margin-top:15px;padding:16px;
+border-radius:16px;background:var(--light);
+border:1px solid #d7f0df;
+}
+.result-name{font-size:18px;font-weight:900;color:var(--g)}
+.result-upi{font-size:12px;color:var(--muted);margin-top:6px;word-break:break-all}
+.hidden{display:none!important}
+
+/* MODALS */
+.modal-bg{
+position:fixed;inset:0;
+background:#08140dd9;
+z-index:30;
+display:none;
+align-items:center;
+justify-content:center;
+padding:17px;
+}
+.modal-bg.show{display:flex}
+.modal{
+width:100%;max-width:390px;
+background:white;
+border-radius:25px;
+padding:23px;
+max-height:90vh;
+overflow:auto;
+animation:pop .3s ease;
+}
+@keyframes pop{
+from{opacity:0;transform:scale(.88) translateY(15px)}
+to{opacity:1;transform:scale(1) translateY(0)}
+}
+.modal h2{font-size:21px;margin-bottom:8px}
+.modal p{font-size:12px;color:var(--muted);line-height:1.6}
+.receipt{
+background:#f7faf8;
+border:1px dashed #cbded1;
+border-radius:16px;
+padding:14px;
+margin-top:17px;
+text-align:left;
+}
+.receipt-row{
+display:flex;
+justify-content:space-between;
+gap:10px;
+padding:9px 0;
+font-size:12px;
+}
+.receipt-row span:first-child{color:var(--muted)}
+.receipt-row span:last-child{font-weight:800;text-align:right;word-break:break-all}
+.modal-actions{display:flex;gap:10px;margin-top:18px}
+.modal-actions button{flex:1}
+.pin-dots{display:flex;justify-content:center;gap:15px;margin:24px 0}
+.pin-dot{
+width:13px;height:13px;
+border-radius:50%;
+border:2px solid var(--g);
+background:white;
+}
+.pin-dot.filled{background:var(--g);animation:dotPop .2s}
+@keyframes dotPop{
+0%{transform:scale(.4)}
+100%{transform:scale(1)}
+}
+.pin-keypad{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:11px;margin-top:18px;
+}
+.pin-key{
+height:58px;
+border-radius:15px;
+background:#f0f8f2;
+color:#145c37;
+font-size:20px;font-weight:900;
+transition:.12s;
+}
+.pin-key:active{transform:scale(.92);background:#d8f2e1}
+.processing-view{text-align:center;padding:25px 5px}
+.processing-ring{
+width:92px;height:92px;
+margin:20px auto;
+border:5px solid #dff5e7;
+border-top-color:var(--g);
+border-radius:50%;
+animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* SUCCESS */
+.success-mark{
+width:104px;height:104px;
+border-radius:50%;
+margin:8px auto 20px;
+display:grid;place-items:center;
+background:linear-gradient(145deg,#e5fff0,#baf2d0);
+color:#07864c;
+font-size:54px;
+box-shadow:0 0 0 12px #07864c0c,0 12px 35px #07864c25;
+animation:success3D .8s cubic-bezier(.2,1.5,.5,1);
+}
+@keyframes success3D{
+0%{transform:scale(.1) rotate(-90deg);opacity:0}
+70%{transform:scale(1.15);opacity:1}
+100%{transform:scale(1) rotate(0)}
+}
+.success-label{
+display:inline-block;
+background:#e5f8ec;
+color:#07864c;
+padding:8px 14px;
+border-radius:30px;
+font-size:10px;
+font-weight:900;
+letter-spacing:.8px;
+}
+.success-amount{
+font-size:39px;
+font-weight:900;
+color:#07864c;
+margin:17px 0;
+animation:amountIn .7s ease;
+}
+@keyframes amountIn{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+.success-modal{
+text-align:center;
+position:relative;
+overflow:hidden;
+}
+.success-modal:before{
+content:"";
+position:absolute;
+width:260px;height:260px;
+border-radius:50%;
+background:#eaf8ef;
+top:-180px;left:50%;
+transform:translateX(-50%);
+z-index:0;
+}
+.success-content{position:relative;z-index:1}
+.success-receipt{
+background:#f7faf8;
+border:1px dashed #bcdcc8;
+border-radius:17px;
+padding:14px;
+margin-top:18px;
+}
+.success-receipt .receipt-row{border-bottom:1px solid #e7eee8}
+.success-receipt .receipt-row:last-child{border:0}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+ <div class="top">
+  <div class="brand"><div class="logo">V</div>VioletPay</div>
+  <div>
+   <button onclick="showPage('history')">◷</button>
+   <button onclick="showPage('settings')">⚙</button>
+  </div>
+ </div>
+
+ <div class="preview-tag">● DEMO PAYMENT INTERFACE</div>
+ <div class="balance-label">Available demo balance</div>
+ <div class="balance">₹<span id="balance">430.00</span></div>
+ <div class="account">LOCAL TEST WALLET · NOT A BANK ACCOUNT</div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section id="home" class="page active">
+ <div class="quick">
+  <button onclick="showPage('scanner')"><span class="quick-icon">▦</span>Scan QR</button>
+  <button onclick="showPage('send')"><span class="quick-icon">↗</span>Send</button>
+  <button onclick="showPage('history')"><span class="quick-icon">◷</span>History</button>
+  <button onclick="showPage('settings')"><span class="quick-icon">⚙</span>Settings</button>
+ </div>
+
+ <div class="promo">
+  <h3>Simple. Smart. Emerald.</h3>
+  <p>Your personal green payment interface demo with QR reading and animated transaction records.</p>
+  <button onclick="showPage('scanner')">Open QR Scanner →</button>
+ </div>
+
+ <div class="card">
+  <div class="card-head">
+   <div class="card-title">Recent activity</div>
+   <button class="link" onclick="showPage('history')">View all</button>
+  </div>
+  <div id="homeTransactions"></div>
+ </div>
+
+ <div class="notice">
+  Demo application only. It does not connect to banks or UPI payment networks.
+ </div>
+</section>
+
+<!-- SCANNER -->
+<section id="scanner" class="page">
+ <div class="page-head">
+  <button class="back" onclick="showPage('home')">‹</button>
+  <div class="page-title">Scan QR code</div>
+ </div>
+
+ <div class="card scanner-card">
+  <div class="camera-box">
+   <video id="video" autoplay muted playsinline class="hidden"></video>
+
+   <div id="cameraMessage" class="camera-message">
+    <div style="font-size:50px;margin-bottom:10px">▦</div>
+    <b>Scan a QR code</b><br>
+    <span style="font-size:12px;color:#b8c8bd">
+     Place QR code inside the frame
+    </span>
+   </div>
+
+   <div class="scan-frame hidden" id="scanFrame">
+    <div class="scan-line"></div>
+   </div>
+  </div>
+
+  <div class="scanner-controls">
+   <button class="primary" onclick="startCamera()">▣ Camera</button>
+   <button onclick="toggleFlash()" id="flashBtn">⚡ Flash off</button>
+   <button onclick="$('qrFile').click()">▧ Gallery</button>
+  </div>
+
+  <input type="file" id="qrFile" accept="image/*" class="hidden">
+
+  <div class="scan-status" id="scanStatus">
+   Start camera or choose a QR image.
+  </div>
+ </div>
+
+ <div id="qrResult" class="result-box hidden">
+  <div class="result-name" id="qrName"></div>
+  <div class="result-upi" id="qrUpi"></div>
+  <div class="result-upi" id="qrAmount"></div>
+
+  <button class="btn" style="margin-top:15px" onclick="continueFromQR()">
+   Continue →
+  </button>
+
+  <button class="btn btn-light" style="margin-top:9px" onclick="clearQR()">
+   Scan again
+  </button>
+ </div>
+
+ <div class="notice">
+  QR scanner reads supported QR information only. No real payment is initiated.
+ </div>
+</section>
+
+<!-- SEND -->
+<section id="send" class="page">
+ <div class="page-head">
+  <button class="back" onclick="showPage('home')">‹</button>
+  <div class="page-title">Payment preview</div>
+ </div>
+
+ <div class="card">
+  <div class="card-title">Recipient details</div>
+
+  <div class="field">
+   <label>UPI ID</label>
+   <input id="upiInput" placeholder="name@upi">
+  </div>
+
+  <div class="field">
+   <label>Recipient name</label>
+   <input id="nameInput" placeholder="Recipient name">
+  </div>
+
+  <div class="field">
+   <label>Amount (₹)</label>
+   <input id="amountInput" type="number" min="1" max="100000" placeholder="Enter amount">
+  </div>
+
+  <div class="field">
+   <label>Payment note</label>
+   <input id="noteInput" maxlength="60" placeholder="What's this for?">
+  </div>
+
+  <button class="btn" style="margin-top:20px" onclick="reviewPayment()">
+   Review details →
+  </button>
+
+  <div class="notice">
+   Local demo transaction only. No money will be transferred.
+  </div>
+ </div>
+</section>
+
+<!-- HISTORY -->
+<section id="history" class="page">
+ <div class="page-head">
+  <button class="back" onclick="showPage('home')">‹</button>
+  <div class="page-title">Activity</div>
+ </div>
+
+ <div class="card">
+  <div class="card-head">
+   <div class="card-title">Transaction history</div>
+   <button class="link" onclick="clearHistory()">Clear</button>
+  </div>
+  <div id="allTransactions"></div>
+ </div>
+
+ <div class="notice">
+  All entries are locally generated demo records, not bank statements.
+ </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="page">
+ <div class="page-head">
+  <button class="back" onclick="showPage('home')">‹</button>
+  <div class="page-title">Settings</div>
+ </div>
+
+ <div class="card">
+  <div class="card-title">Preferences</div>
+
+  <div class="receipt-row">
+   <span>Sound effects</span>
+   <input id="soundToggle" type="checkbox" checked>
+  </div>
+
+  <div class="receipt-row">
+   <span>Vibration</span>
+   <input id="vibrateToggle" type="checkbox" checked>
+  </div>
+
+  <div class="receipt-row">
+   <span>Demo balance</span>
+   <b>₹<span id="settingsBalance">430.00</span></b>
+  </div>
+
+  <div class="receipt-row">
+   <span>Version</span>
+   <b>Emerald 3.0</b>
+  </div>
+ </div>
+
+ <div class="card">
+  <div class="card-title">About VioletPay</div>
+  <p class="muted" style="margin-top:10px">
+   Personal interface project with QR reading, local wallet preview and animated transaction history.
+  </p>
+  <div class="preview-disclaimer">
+   Not affiliated with any bank or UPI provider. No real payments can be made.
+  </div>
+ </div>
+
+ <button class="btn btn-light" style="margin-top:15px" onclick="resetApp()">
+  Reset local app data
+ </button>
+</section>
+
+</main>
+
+<nav class="bottom-nav">
+ <button class="nav-btn active" data-page="home" onclick="showPage('home')">
+  <span class="nav-icon">⌂</span>Home
+ </button>
+ <button class="nav-btn" data-page="scanner" onclick="showPage('scanner')">
+  <span class="nav-icon">▦</span>Scan
+ </button>
+ <button class="nav-btn" data-page="history" onclick="showPage('history')">
+  <span class="nav-icon">◷</span>History
+ </button>
+ <button class="nav-btn" data-page="settings" onclick="showPage('settings')">
+  <span class="nav-icon">⚙</span>Settings
+ </button>
+</nav>
+</div>
+
+<!-- REVIEW MODAL -->
+<div class="modal-bg" id="confirmModal">
+ <div class="modal">
+  <h2>Review preview</h2>
+  <p>Check the details before creating your local demo record.</p>
+
+  <div class="receipt">
+   <div class="receipt-row"><span>Recipient</span><b id="confirmName"></b></div>
+   <div class="receipt-row"><span>UPI ID</span><b id="confirmUpi"></b></div>
+   <div class="receipt-row"><span>Amount</span><b id="confirmAmount"></b></div>
+   <div class="receipt-row"><span>Note</span><b id="confirmNote"></b></div>
+  </div>
+
+  <div class="preview-disclaimer">Demo only. No funds will be transferred.</div>
+
+  <div class="modal-actions">
+   <button class="btn btn-light" onclick="closeModal('confirmModal')">Cancel</button>
+   <button class="btn" onclick="openPin()">Continue</button>
+  </div>
+ </div>
+</div>
+
+<!-- PIN MODAL -->
+<div class="modal-bg" id="pinModal">
+ <div class="modal" style="text-align:center">
+  <div style="font-size:36px;color:var(--g)">🔐</div>
+  <h2>Enter demo PIN</h2>
+  <p>Enter any four digits to continue the local demo.</p>
+
+  <div class="pin-dots">
+   <span class="pin-dot" id="dot0"></span>
+   <span class="pin-dot" id="dot1"></span>
+   <span class="pin-dot" id="dot2"></span>
+   <span class="pin-dot" id="dot3"></span>
+  </div>
+
+  <div id="pinError" style="color:#d64b4b;font-size:12px;min-height:18px"></div>
+
+  <div class="pin-keypad">
+   <button class="pin-key" onclick="pinPress('1')">1</button>
+   <button class="pin-key" onclick="pinPress('2')">2</button>
+   <button class="pin-key" onclick="pinPress('3')">3</button>
+   <button class="pin-key" onclick="pinPress('4')">4</button>
+   <button class="pin-key" onclick="pinPress('5')">5</button>
+   <button class="pin-key" onclick="pinPress('6')">6</button>
+   <button class="pin-key" onclick="pinPress('7')">7</button>
+   <button class="pin-key" onclick="pinPress('8')">8</button>
+   <button class="pin-key" onclick="pinPress('9')">9</button>
+   <button class="pin-key" onclick="pinClear()">⌫</button>
+   <button class="pin-key" onclick="pinPress('0')">0</button>
+   <button class="pin-key" onclick="pinCancel()">✕</button>
+  </div>
+
+  <div class="preview-disclaimer">
+   Demo PIN only. Any four digits are accepted. Not a banking PIN.
+  </div>
+ </div>
+</div>
+
+<!-- PROCESSING -->
+<div class="modal-bg" id="processingModal">
+ <div class="modal processing-view">
+  <div class="processing-ring"></div>
+  <h2>Saving demo record...</h2>
+  <p>Updating your local wallet and activity history.</p>
+  <div class="preview-disclaimer">No real payment is being processed.</div>
+ </div>
+</div>
+
+<!-- SUCCESS -->
+<div class="modal-bg" id="successModal">
+ <div class="modal success-modal">
+  <div class="success-content">
+
+   <div class="success-mark">✓</div>
+
+   <div class="success-label">DEMO RECORD COMPLETED</div>
+
+   <h2 style="color:var(--g);margin-top:17px">
+    Transaction Saved!
+   </h2>
+
+   <p>Your local transaction entry has been created.</p>
+
+   <div class="success-amount">
+    ₹<span id="successAmount">0.00</span>
+   </div>
+
+   <div class="success-receipt">
+
+    <div class="receipt-row">
+     <span>Recipient</span>
+     <b id="successName"></b>
+    </div>
+
+    <div class="receipt-row">
+     <span>UPI ID</span>
+     <b id="successUpi"></b>
+    </div>
+
+    <div class="receipt-row">
+     <span>Payment note</span>
+     <b id="successNote"></b>
+    </div>
+
+    <div class="receipt-row">
+     <span>Date</span>
+     <b id="successDate"></b>
+    </div>
+
+    <div class="receipt-row">
+     <span>Reference</span>
+     <b id="successRef"></b>
+    </div>
+
+    <div class="receipt-row">
+     <span>Record type</span>
+     <b style="color:var(--g)">LOCAL DEMO</b>
+    </div>
+
+   </div>
+
+   <div class="preview-disclaimer">
+    DEMO ONLY — NOT PAID. No real money was sent or received.
+   </div>
+
+   <button class="btn" style="margin-top:17px" onclick="closeSuccess()">
+    Done
+   </button>
+
+  </div>
+ </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+
+let wallet=Number(localStorage.getItem("vp_wallet")||430);
+let transactions=[];
+
+try{
+ transactions=JSON.parse(localStorage.getItem("vp_history")||"[]");
+ if(!Array.isArray(transactions))transactions=[];
+}catch(e){transactions=[]}
+
+let pendingPayment=null;
+let enteredPin="";
+let stream=null;
+let detector=null;
+let scanLoop=false;
+let torchOn=false;
+let scanBusy=false;
+
+/* STORAGE */
+function save(){
+ localStorage.setItem("vp_wallet",wallet);
+ localStorage.setItem("vp_history",JSON.stringify(transactions));
+}
+
+function money(n){
+ return Number(n).toLocaleString("en-IN",{
+  minimumFractionDigits:2,
+  maximumFractionDigits:2
+ });
+}
+
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+/* NAVIGATION */
+function showPage(id){
+ stopCamera();
+
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ $(id).classList.add("active");
+
+ document.querySelectorAll(".nav-btn").forEach(x=>{
+  x.classList.toggle("active",x.dataset.page===id);
+ });
+
+ if(id==="home")renderHome();
+ if(id==="history")renderHistory();
+ if(id==="settings")updateBalance();
+
+ window.scrollTo(0,0);
+}
+
+function updateBalance(){
+ $("balance").textContent=money(wallet);
+ $("settingsBalance").textContent=money(wallet);
+}
+
+/* HISTORY */
+function renderTransactions(target,limit){
+ const arr=limit?transactions.slice(0,limit):transactions;
+
+ if(!arr.length){
+  $(target).innerHTML=
+  '<div class="empty"><div>◷</div>No activity yet</div>';
+  return;
+ }
+
+ $(target).innerHTML=arr.map(t=>`
+ <div class="transaction">
+  <div class="tx-icon">↗</div>
+  <div class="tx-info">
+   <div class="tx-name">${esc(t.name)}</div>
+   <div class="tx-date">${esc(t.date)} · Demo record</div>
+  </div>
+  <div>
+   <div class="tx-amount">₹${money(t.amount)}</div>
+   <div class="tx-status">Saved locally</div>
+  </div>
+ </div>
+ `).join("");
+}
+
+function renderHome(){
+ renderTransactions("homeTransactions",4);
+ updateBalance();
+}
+
+function renderHistory(){
+ renderTransactions("allTransactions",0);
+}
+
+function clearHistory(){
+ if(!confirm("Clear local history?"))return;
+ transactions=[];
+ save();
+ renderHistory();
+ renderHome();
+}
+
+function resetApp(){
+ if(!confirm("Reset local balance and history?"))return;
+ wallet=430;
+ transactions=[];
+ save();
+ renderHome();
+ renderHistory();
+ updateBalance();
+}
+
+/* SOUND */
+let audioContext=null;
+
+function playTone(freq=700,duration=.12){
+ if(!$("soundToggle").checked)return;
+
+ try{
+  audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();
+
+  if(audioContext.state==="suspended")audioContext.resume();
+
+  const o=audioContext.createOscillator();
+  const g=audioContext.createGain();
+
+  o.connect(g);
+  g.connect(audioContext.destination);
+
+  o.frequency.value=freq;
+  g.gain.setValueAtTime(.06,audioContext.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+
+  o.start();
+  o.stop(audioContext.currentTime+duration);
+ }catch(e){}
+}
+
+function successSound(){
+ playTone(650,.12);
+ setTimeout(()=>playTone(850,.13),130);
+ setTimeout(()=>playTone(1100,.23),270);
+}
+
+function vibrate(){
+ if($("vibrateToggle").checked&&navigator.vibrate){
+  navigator.vibrate([40,50,80]);
+ }
+}
+
+function closeModal(id){
+ $(id).classList.remove("show");
+}
+
+/* QR PARSER */
+function parseQR(raw){
+ try{
+  const text=String(raw||"").trim();
+
+  let params=new URLSearchParams();
+
+  if(/^upi:\/\//i.test(text)){
+   params=new URLSearchParams(text.split("?")[1]||"");
+  }else if(text.includes("=")){
+   params=new URLSearchParams(text);
+  }
+
+  const upi=params.get("pa")||"";
+  const name=params.get("pn")||"";
+  const amount=params.get("am")||"";
+
+  if(!upi||!/^[\w.-]+@[A-Za-z][A-Za-z0-9.-]*$/.test(upi)){
+   $("scanStatus").textContent="No supported UPI ID found in this QR.";
+   return;
+  }
+
+  if(amount&&(!Number.isFinite(Number(amount))||Number(amount)<=0)){
+   $("scanStatus").textContent="QR contains an invalid amount.";
+   return;
+  }
+
+  $("qrName").textContent=name||"Name not included in QR";
+  $("qrUpi").textContent="UPI ID: "+upi;
+
+  $("qrAmount").textContent=amount?
+   "QR amount: ₹"+money(amount):
+   "QR does not include an amount";
+
+  $("upiInput").value=upi;
+  $("nameInput").value=name;
+  $("amountInput").value=amount||"";
+  $("noteInput").value="";
+
+  $("qrResult").classList.remove("hidden");
+  $("scanStatus").textContent="QR information detected.";
+
+  playTone(850,.15);
+  vibrate();
+  stopCamera();
+
+ }catch(e){
+  $("scanStatus").textContent="Unable to read QR information.";
+ }
+}
+
+function continueFromQR(){
+ if(!$("upiInput").value)return;
+ $("qrResult").classList.add("hidden");
+ showPage("send");
+}
+
+function clearQR(){
+ $("qrResult").classList.add("hidden");
+ $("scanStatus").textContent="Ready to scan.";
+ startCamera();
+}
+
+/* CAMERA */
+async function startCamera(){
+ if(!navigator.mediaDevices?.getUserMedia){
+  $("scanStatus").textContent="Camera unavailable. Try gallery scanning.";
+  return;
+ }
+
+ stopCamera();
+ $("scanStatus").textContent="Opening camera...";
+
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({
+   audio:false,
+   video:{
+    facingMode:{ideal:"environment"},
+    width:{ideal:1280},
+    height:{ideal:720}
+   }
+  });
+
+  $("video").srcObject=stream;
+  $("video").classList.remove("hidden");
+  $("cameraMessage").classList.add("hidden");
+  $("scanFrame").classList.remove("hidden");
+
+  await $("video").play();
+
+  if("BarcodeDetector" in window){
+   try{
+    detector=new BarcodeDetector({formats:["qr_code"]});
+    scanLoop=true;
+    scanBusy=false;
+    detectLoop();
+    $("scanStatus").textContent="Camera active. Hold QR inside the frame.";
+   }catch(e){
+    $("scanStatus").textContent="Camera active. Use gallery if detection is unavailable.";
+   }
+  }else{
+   $("scanStatus").textContent="Live QR detection unsupported in this browser. Try gallery.";
+  }
+
+ }catch(e){
+  $("scanStatus").textContent=
+   e.name==="NotAllowedError"?
+   "Camera permission denied. Allow access in browser settings.":
+   "Could not open camera. Try gallery scanning.";
+
+  $("cameraMessage").classList.remove("hidden");
+  $("video").classList.add("hidden");
+ }
+}
+
+async function detectLoop(){
+ if(!scanLoop||!detector||!stream||scanBusy)return;
+
+ scanBusy=true;
+
+ try{
+  const codes=await detector.detect($("video"));
+
+  if(codes.length&&codes[0].rawValue){
+   scanLoop=false;
+   parseQR(codes[0].rawValue);
+   return;
+  }
+ }catch(e){}
+
+ scanBusy=false;
+
+ if(scanLoop){
+  setTimeout(()=>requestAnimationFrame(detectLoop),120);
+ }
+}
+
+function stopCamera(){
+ scanLoop=false;
+ scanBusy=false;
+
+ if(stream){
+  stream.getTracks().forEach(t=>t.stop());
+  stream=null;
+ }
+
+ $("video").srcObject=null;
+ $("video").classList.add("hidden");
+ $("cameraMessage").classList.remove("hidden");
+ $("scanFrame").classList.add("hidden");
+
+ torchOn=false;
+ $("flashBtn").textContent="⚡ Flash off";
+}
+
+/* FLASHLIGHT */
+async function toggleFlash(){
+ if(!stream){
+  alert("Start camera first.");
+  return;
+ }
+
+ const track=stream.getVideoTracks()[0];
+ const caps=track.getCapabilities?.()||{};
+
+ if(!caps.torch){
+  alert("Flashlight is not supported on this device/browser.");
+  return;
+ }
+
+ try{
+  torchOn=!torchOn;
+  await track.applyConstraints({advanced:[{torch:torchOn}]});
+
+  $("flashBtn").textContent=torchOn?"⚡ Flash on":"⚡ Flash off";
+
+ }catch(e){
+  torchOn=false;
+  alert("Flashlight unavailable.");
+ }
+}
+
+/* GALLERY QR */
+$("qrFile").addEventListener("change",async e=>{
+ const file=e.target.files?.[0];
+ if(!file)return;
+
+ if(!("BarcodeDetector" in window)){
+  alert("Image QR scanning is not supported in this browser. Try a supported Chrome browser.");
+  e.target.value="";
+  return;
+ }
+
+ try{
+  const bitmap=await createImageBitmap(file);
+  const d=new BarcodeDetector({formats:["qr_code"]});
+  const codes=await d.detect(bitmap);
+
+  if(codes.length){
+   parseQR(codes[0].rawValue);
+  }else{
+   $("scanStatus").textContent="No QR code found in this image.";
+  }
+
+  bitmap.close?.();
+
+ }catch(err){
+  $("scanStatus").textContent="Unable to scan this image.";
+ }
+
+ e.target.value="";
+});
+
+/* PAYMENT REVIEW */
+function reviewPayment(){
+ const upi=$("upiInput").value.trim();
+ const name=$("nameInput").value.trim();
+ const amount=Number($("amountInput").value);
+ const note=$("noteInput").value.trim();
+
+ if(!/^[\w.-]+@[A-Za-z][A-Za-z0-9.-]*$/.test(upi)){
+  alert("Check the UPI ID.");
+  return;
+ }
+
+ if(!name){
+  alert("Enter recipient name.");
+  return;
+ }
+
+ if(!Number.isFinite(amount)||amount<=0||amount>100000){
+  alert("Enter a valid amount.");
+  return;
+ }
+
+ if(amount>wallet){
+  alert("Insufficient local demo balance.");
+  return;
+ }
+
+ pendingPayment={upi,name,amount,note};
+
+ $("confirmName").textContent=name;
+ $("confirmUpi").textContent=upi;
+ $("confirmAmount").textContent="₹"+money(amount);
+ $("confirmNote").textContent=note||"—";
+
+ $("confirmModal").classList.add("show");
+}
+
+/* ANY FOUR DIGIT DEMO PIN */
+function openPin(){
+ closeModal("confirmModal");
+
+ enteredPin="";
+ updatePinDots();
+ $("pinError").textContent="";
+
+ $("pinModal").classList.add("show");
+}
+
+function pinPress(n){
+ if(enteredPin.length>=4)return;
+
+ enteredPin+=n;
+ updatePinDots();
+ playTone(650,.06);
+
+ if(enteredPin.length===4){
+  setTimeout(checkPin,250);
+ }
+}
+
+function pinClear(){
+ enteredPin=enteredPin.slice(0,-1);
+ updatePinDots();
+ $("pinError").textContent="";
+}
+
+function pinCancel(){
+ enteredPin="";
+ updatePinDots();
+ closeModal("pinModal");
+}
+
+function updatePinDots(){
+ for(let i=0;i<4;i++){
+  $("dot"+i).classList.toggle("filled",i<enteredPin.length);
+ }
+}
+
+function checkPin(){
+ if(enteredPin.length!==4)return;
+
+ // Demo-only PIN entry. Any four digits continue.
+ closeModal("pinModal");
+
+ enteredPin="";
+ updatePinDots();
+
+ $("processingModal").classList.add("show");
+
+ setTimeout(savePreviewTransaction,1800);
+}
+
+/* SAVE LOCAL TRANSACTION */
+function savePreviewTransaction(){
+ closeModal("processingModal");
+
+ if(!pendingPayment)return;
+
+ if(pendingPayment.amount>wallet){
+  alert("Insufficient demo balance.");
+  pendingPayment=null;
+  return;
+ }
+
+ const t={
+  id:"VP-DEMO-"+Date.now(),
+  name:pendingPayment.name,
+  upi:pendingPayment.upi,
+  amount:pendingPayment.amount,
+  note:pendingPayment.note,
+  date:new Date().toLocaleString("en-IN")
+ };
+
+ // Update local demo balance only.
+ wallet-=t.amount;
+ transactions.unshift(t);
+
+ save();
+ updateBalance();
+ renderHome();
+ renderHistory();
+
+ // Populate success receipt using entered details.
+ $("successAmount").textContent=money(t.amount);
+ $("successName").textContent=t.name;
+ $("successUpi").textContent=t.upi;
+ $("successNote").textContent=t.note||"No note";
+ $("successDate").textContent=t.date;
+ $("successRef").textContent=t.id;
+
+ $("successModal").classList.add("show");
+
+ successSound();
+ vibrate();
+
+ pendingPayment=null;
+}
+
+function closeSuccess(){
+ closeModal("successModal");
+ showPage("history");
+}
+
+/* INIT */
+updateBalance();
+renderHome();
+renderHistory();
+
+window.addEventListener("pagehide",stopCamera);
+</script>
+
+</body>
+</html>
