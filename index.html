@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090b14">
+<title>AnimeVerse</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#090b14;color:white;
+  font-family:Arial,sans-serif;
+  height:100dvh;overflow:hidden;
+}
+header{
+  height:62px;display:flex;align-items:center;
+  justify-content:space-between;padding:0 17px;
+  background:#101321;border-bottom:1px solid #252a40;
+}
+.brand{font-size:21px;font-weight:900;letter-spacing:.5px}
+.brand span{color:#9b7bff}
+.actions{display:flex;gap:9px}
+button{
+  border:0;background:#242941;color:white;
+  border-radius:12px;padding:10px 13px;
+  font-size:17px;cursor:pointer;
+}
+main{
+  height:calc(100dvh - 116px);
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:25px;
+}
+.content{max-width:340px}
+.logo{
+  width:75px;height:75px;border-radius:24px;
+  background:linear-gradient(135deg,#7654ff,#b45aff);
+  display:grid;place-items:center;font-size:35px;
+  margin:0 auto 22px;box-shadow:0 0 35px #815cff55;
+}
+h2{font-size:24px;margin-bottom:10px}
+p{color:#a6abc0;font-size:14px;line-height:1.6}
+.open{
+  display:block;margin:25px auto 0;
+  background:linear-gradient(100deg,#7956ff,#ae59ed);
+  color:white;text-decoration:none;
+  padding:15px 24px;border-radius:14px;
+  font-weight:bold;width:100%;
+}
+small{display:block;margin-top:20px;color:#747b92;line-height:1.5}
+nav{
+  height:54px;background:#101321;
+  border-top:1px solid #252a40;
+  display:flex;justify-content:space-around;align-items:center;
+}
+nav button{background:transparent;color:#a8abc0;font-size:13px}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">ANIME<span>VERSE</span></div>
+  <div class="actions">
+    <button onclick="openSite()">↗</button>
+    <button onclick="location.reload()">⟳</button>
+  </div>
+</header>
+
+<main>
+  <section class="content">
+    <div class="logo">愛</div>
+    <h2>Welcome to AnimeVerse</h2>
+    <p>Your anime destination. Explore the website in a dedicated app-style experience.</p>
+
+    <a class="open"
+       href="https://www.blakiteanime.buzz/?m=1"
+       onclick="return openSite()">
+       OPEN ANIMEVERSE
+    </a>
+
+    <small>
+      For the full in-app experience, configure your APK builder
+      to load the website directly inside its Android WebView.
+    </small>
+  </section>
+</main>
+
+<nav>
+  <button onclick="location.reload()">⌂<br>Home</button>
+  <button onclick="openSite()">▶<br>Anime</button>
+  <button onclick="history.back()">‹<br>Back</button>
+  <button onclick="location.reload()">⟳<br>Refresh</button>
+</nav>
+
+<script>
+const SITE = "https://www.blakiteanime.buzz/?m=1";
+
+function openSite(){
+  window.location.href = SITE;
+  return false;
+}
+</script>
+
+</body>
+</html>
