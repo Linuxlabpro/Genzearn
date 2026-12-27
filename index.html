@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#09090f">
+<title>AnimeVerse</title>
+
+<style>
+:root {
+    --bg:#09090f;
+    --card:#141420;
+    --card2:#1b1b2a;
+    --text:#ffffff;
+    --muted:#9999ae;
+    --accent:#9b5cff;
+    --border:#29293b;
+    --danger:#ff5364;
+}
+
+body.light {
+    --bg:#f5f4fa;
+    --card:#ffffff;
+    --card2:#eceaf4;
+    --text:#171522;
+    --muted:#777386;
+    --border:#dedbe9;
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial,sans-serif;
+}
+
+body {
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    transition:.2s;
+}
+
+button,input,select {
+    font:inherit;
+}
+
+button {
+    cursor:pointer;
+    border:0;
+}
+
+.app {
+    max-width:650px;
+    margin:auto;
+    min-height:100vh;
+    padding-bottom:30px;
+}
+
+header {
+    padding:20px 17px 14px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo {
+    font-size:23px;
+    font-weight:900;
+    letter-spacing:-1px;
+}
+
+.logo span {
+    color:var(--accent);
+}
+
+.header-actions {
+    display:flex;
+    gap:9px;
+}
+
+.icon-btn {
+    background:var(--card);
+    border:1px solid var(--border);
+    color:var(--text);
+    width:40px;
+    height:40px;
+    border-radius:13px;
+    font-size:18px;
+}
+
+.hero {
+    margin:10px 15px 18px;
+    padding:24px 20px;
+    border-radius:22px;
+    background:linear-gradient(135deg,#21123d,#51228a,#21133a);
+    position:relative;
+    overflow:hidden;
+}
+
+.hero:after {
+    content:"";
+    position:absolute;
+    width:160px;
+    height:160px;
+    border-radius:50%;
+    background:#bd8aff22;
+    right:-40px;
+    top:-40px;
+}
+
+.hero small {
+    color:#d6baff;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.hero h1 {
+    font-size:27px;
+    margin:12px 0 8px;
+}
+
+.hero p {
+    color:#d6c9e8;
+    font-size:13px;
+    line-height:1.6;
+}
+
+.search-box {
+    margin:0 15px 16px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    padding:0 14px;
+    gap:10px;
+}
+
+.search-box input {
+    width:100%;
+    padding:15px 0;
+    border:0;
+    outline:0;
+    background:transparent;
+    color:var(--text);
+    font-size:14px;
+}
+
+.categories {
+    display:flex;
+    gap:9px;
+    overflow-x:auto;
+    padding:0 15px 16px;
+    scrollbar-width:none;
+}
+
+.categories::-webkit-scrollbar {
+    display:none;
+}
+
+.category {
+    white-space:nowrap;
+    padding:9px 15px;
+    border-radius:30px;
+    background:var(--card);
+    color:var(--muted);
+    border:1px solid var(--border);
+    font-size:12px;
+}
+
+.category.active {
+    background:var(--accent);
+    color:white;
+    border-color:var(--accent);
+}
+
+.section-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:7px 17px 13px;
+}
+
+.section-heading h2 {
+    font-size:17px;
+}
+
+.section-heading span {
+    font-size:12px;
+    color:var(--muted);
+}
+
+.site-list {
+    padding:0 13px;
+}
+
+.site-row {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:12px;
+    margin-bottom:10px;
+}
+
+.site-icon {
+    width:43px;
+    height:43px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:13px;
+    background:var(--card2);
+    font-size:21px;
+}
+
+.site-info {
+    min-width:0;
+    flex:1;
+}
+
+.site-info h3 {
+    font-size:14px;
+    margin-bottom:5px;
+}
+
+.site-info p {
+    font-size:10px;
+    color:var(--muted);
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.open-btn {
+    background:var(--accent);
+    color:white;
+    border-radius:10px;
+    padding:10px 13px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.more-btn {
+    width:28px;
+    height:35px;
+    background:transparent;
+    color:var(--muted);
+    font-size:21px;
+}
+
+.empty {
+    text-align:center;
+    padding:45px 15px;
+    color:var(--muted);
+    font-size:14px;
+}
+
+.fab {
+    position:fixed;
+    bottom:22px;
+    right:20px;
+    width:57px;
+    height:57px;
+    border-radius:19px;
+    background:var(--accent);
+    color:white;
+    font-size:28px;
+    box-shadow:0 7px 25px #0006;
+    z-index:5;
+}
+
+.page {
+    display:none;
+}
+
+.page.active {
+    display:block;
+}
+
+.page-title {
+    padding:20px 17px;
+    font-size:23px;
+    font-weight:bold;
+}
+
+.setting-card {
+    margin:0 15px 12px;
+    padding:17px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:15px;
+}
+
+.setting-card h3 {
+    font-size:15px;
+    margin-bottom:13px;
+}
+
+.setting-card p {
+    color:var(--muted);
+    font-size:12px;
+    margin-top:5px;
+}
+
+.setting-btn {
+    width:100%;
+    padding:13px;
+    background:var(--card2);
+    color:var(--text);
+    border-radius:11px;
+    text-align:left;
+    margin-top:8px;
+}
+
+.colors {
+    display:flex;
+    gap:12px;
+    margin-top:13px;
+}
+
+.color {
+    width:31px;
+    height:31px;
+    border-radius:50%;
+    border:3px solid var(--card);
+    outline:1px solid var(--border);
+}
+
+.modal {
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#000b;
+    z-index:10;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+}
+
+.modal.show {
+    display:flex;
+}
+
+.modal-box {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    width:100%;
+    max-width:420px;
+    padding:20px;
+}
+
+.modal-box h2 {
+    font-size:19px;
+    margin-bottom:17px;
+}
+
+.field {
+    width:100%;
+    background:var(--bg);
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:11px;
+    padding:13px;
+    margin-bottom:11px;
+    outline:none;
+}
+
+.modal-actions {
+    display:flex;
+    gap:10px;
+    margin-top:5px;
+}
+
+.modal-actions button {
+    flex:1;
+    padding:13px;
+    border-radius:11px;
+    background:var(--card2);
+    color:var(--text);
+}
+
+.modal-actions .primary {
+    background:var(--accent);
+    color:white;
+}
+
+footer {
+    text-align:center;
+    color:var(--muted);
+    font-size:11px;
+    padding:25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+    <div class="logo">Anime<span>Verse</span></div>
+
+    <div class="header-actions">
+        <button class="icon-btn" onclick="showPage('home')">⌂</button>
+        <button class="icon-btn" onclick="showPage('settings')">⚙</button>
+    </div>
+</header>
+
+<!-- HOME PAGE -->
+
+<div id="homePage" class="page active">
+
+    <section class="hero">
+        <small>YOUR ANIME WORLD</small>
+        <h1>Welcome to AnimeVerse</h1>
+        <p>All your favourite anime websites in one place.</p>
+    </section>
+
+    <div class="search-box">
+        <span>⌕</span>
+        <input id="searchInput" placeholder="Search websites..." oninput="renderSites()">
+    </div>
+
+    <div class="categories" id="categories"></div>
+
+    <div class="section-heading">
+        <h2 id="listTitle">All Websites</h2>
+        <span id="siteCount">0 websites</span>
+    </div>
+
+    <div class="site-list" id="siteList"></div>
+
+    <button class="fab" onclick="openAddModal()">+</button>
+
+</div>
+
+<!-- SETTINGS PAGE -->
+
+<div id="settingsPage" class="page">
+
+    <div class="page-title">Settings</div>
+
+    <div class="setting-card">
+        <h3>Appearance</h3>
+        <button class="setting-btn" onclick="toggleTheme()">☀ / ☾ &nbsp; Switch Dark / Light Theme</button>
+    </div>
+
+    <div class="setting-card">
+        <h3>Accent Colour</h3>
+        <p>Choose your preferred colour.</p>
+
+        <div class="colors">
+            <button class="color" style="background:#9b5cff" onclick="setAccent('#9b5cff')"></button>
+            <button class="color" style="background:#e34bff" onclick="setAccent('#e34bff')"></button>
+            <button class="color" style="background:#3985ff" onclick="setAccent('#3985ff')"></button>
+            <button class="color" style="background:#00b894" onclick="setAccent('#00b894')"></button>
+            <button class="color" style="background:#ff5964" onclick="setAccent('#ff5964')"></button>
+            <button class="color" style="background:#ff9f43" onclick="setAccent('#ff9f43')"></button>
+        </div>
+    </div>
+
+    <div class="setting-card">
+        <h3>Website Management</h3>
+        <button class="setting-btn" onclick="resetSites()">↻ &nbsp; Reset Default Websites</button>
+    </div>
+
+    <div class="setting-card">
+        <h3>About</h3>
+        <p>AnimeVerse Version 7.0</p>
+        <p>Your personal anime website launcher.</p>
+    </div>
+
+    <button class="setting-btn" style="margin:0 15px;width:calc(100% - 30px)" onclick="showPage('home')">← Back to Home</button>
+
+</div>
+
+<footer>AnimeVerse • Made for Anime Lovers</footer>
+
+</div>
+
+<!-- ADD / EDIT MODAL -->
+
+<div class="modal" id="siteModal">
+    <div class="modal-box">
+        <h2 id="modalTitle">Add Website</h2>
+
+        <input class="field" id="siteName" placeholder="Website name">
+        <input class="field" id="siteUrl" placeholder="Website URL (https://...)">
+
+        <select class="field" id="siteCategory">
+            <option value="Anime">Anime</option>
+            <option value="Movies">Movies</option>
+            <option value="Manga">Manga</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <input class="field" id="siteIcon" placeholder="Icon (example: 🎬)">
+
+        <div class="modal-actions">
+            <button onclick="closeModal()">Cancel</button>
+            <button class="primary" onclick="saveSite()">Save Website</button>
+        </div>
+    </div>
+</div>
+
+<!-- MENU MODAL -->
+
+<div class="modal" id="menuModal">
+    <div class="modal-box">
+        <h2>Website Options</h2>
+
+        <button class="setting-btn" onclick="editSite()">✎ Edit Website</button>
+        <button class="setting-btn" onclick="toggleFavourite()">★ Add / Remove Favourite</button>
+        <button class="setting-btn" onclick="deleteSite()" style="color:var(--danger)">✕ Delete Website</button>
+
+        <div class="modal-actions">
+            <button onclick="closeMenu()">Close</button>
+        </div>
+    </div>
+</div>
+
+<script>
+
+/* DEFAULT WEBSITES */
+
+const defaults = [
+    {name:"AnimeSky",url:"https://animesky.app/",category:"Anime",icon:"⛩️",fav:false},
+    {name:"Crunchyroll",url:"https://www.crunchyroll.com/",category:"Anime",icon:"🍥",fav:false},
+    {name:"Netflix",url:"https://www.netflix.com/",category:"Movies",icon:"🎬",fav:false},
+    {name:"YouTube",url:"https://www.youtube.com/",category:"Other",icon:"▶️",fav:false},
+    {name:"AniList",url:"https://anilist.co/",category:"Anime",icon:"📺",fav:false},
+    {name:"MyAnimeList",url:"https://myanimelist.net/",category:"Anime",icon:"📚",fav:false},
+    {name:"Manga Plus",url:"https://mangaplus.shueisha.co.jp/",category:"Manga",icon:"📖",fav:false}
+];
+
+let sites = JSON.parse(localStorage.getItem("animeverse_sites")) || defaults;
+
+let activeCategory = "All";
+let editingIndex = null;
+let selectedIndex = null;
+
+function saveData(){
+    localStorage.setItem("animeverse_sites",JSON.stringify(sites));
+}
+
+function showPage(page){
+
+    document.getElementById("homePage").classList.remove("active");
+    document.getElementById("settingsPage").classList.remove("active");
+
+    if(page==="home"){
+        document.getElementById("homePage").classList.add("active");
+    }else{
+        document.getElementById("settingsPage").classList.add("active");
+    }
+}
+
+/* CATEGORY SYSTEM */
+
+function renderCategories(){
+
+    const cats=["All","Anime","Movies","Manga","Other","Favourites"];
+
+    document.getElementById("categories").innerHTML=cats.map(cat=>`
+        <button class="category ${activeCategory===cat?'active':''}"
+        onclick="selectCategory('${cat}')">${cat}</button>
+    `).join("");
+}
+
+function selectCategory(cat){
+    activeCategory=cat;
+    renderCategories();
+    renderSites();
+}
+
+/* WEBSITE LIST */
+
+function renderSites(){
+
+    const query=document.getElementById("searchInput").value.toLowerCase();
+
+    let filtered=sites.filter(site=>{
+
+        const matchesSearch=site.name.toLowerCase().includes(query) ||
+                            site.url.toLowerCase().includes(query);
+
+        const matchesCategory=
+            activeCategory==="All" ||
+            (activeCategory==="Favourites" && site.fav) ||
+            site.category===activeCategory;
+
+        return matchesSearch && matchesCategory;
+    });
+
+    document.getElementById("listTitle").innerText=
+        activeCategory==="All"?"All Websites":activeCategory;
+
+    document.getElementById("siteCount").innerText=
+        filtered.length+" websites";
+
+    const list=document.getElementById("siteList");
+
+    if(filtered.length===0){
+        list.innerHTML='<div class="empty">No websites found.</div>';
+        return;
+    }
+
+    list.innerHTML=filtered.map(site=>{
+
+        const index=sites.indexOf(site);
+
+        return `
+        <div class="site-row">
+
+            <div class="site-icon">${escapeHTML(site.icon||"🌐")}</div>
+
+            <div class="site-info">
+                <h3>${escapeHTML(site.name)} ${site.fav?"★":""}</h3>
+                <p>${escapeHTML(site.url)}</p>
+            </div>
+
+            <button class="open-btn" onclick="openSite(${index})">OPEN</button>
+
+            <button class="more-btn" onclick="openMenu(${index})">⋮</button>
+
+        </div>
+        `;
+    }).join("");
+}
+
+/* SAFE HTML TEXT */
+
+function escapeHTML(value){
+    return String(value).replace(/[&<>"']/g,char=>({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    })[char]);
+}
+
+/* OPEN WEBSITE */
+
+function openSite(index){
+
+    const site=sites[index];
+
+    if(!site)return;
+
+    let url=site.url.trim();
+
+    if(!/^https?:\/\//i.test(url)){
+        url="https://"+url;
+    }
+
+    try{
+        const parsed=new URL(url);
+
+        if(parsed.protocol!=="https:" && parsed.protocol!=="http:"){
+            alert("Invalid website URL");
+            return;
+        }
+
+        saveData();
+
+        /*
+        SAME WEBVIEW NAVIGATION
+        No window.open()
+        No target=_blank
+        Android Back should return to launcher history.
+        */
+
+        window.location.href=parsed.href;
+
+    }catch(error){
+        alert("Please enter a valid website URL.");
+    }
+}
+
+/* ADD WEBSITE */
+
+function openAddModal(){
+
+    editingIndex=null;
+
+    document.getElementById("modalTitle").innerText="Add Website";
+
+    document.getElementById("siteName").value="";
+    document.getElementById("siteUrl").value="";
+    document.getElementById("siteIcon").value="🌐";
+    document.getElementById("siteCategory").value="Anime";
+
+    document.getElementById("siteModal").classList.add("show");
+}
+
+/* EDIT WEBSITE */
+
+function openMenu(index){
+    selectedIndex=index;
+    document.getElementById("menuModal").classList.add("show");
+}
+
+function closeMenu(){
+    document.getElementById("menuModal").classList.remove("show");
+}
+
+function editSite(){
+
+    const site=sites[selectedIndex];
+
+    if(!site)return;
+
+    editingIndex=selectedIndex;
+
+    closeMenu();
+
+    document.getElementById("modalTitle").innerText="Edit Website";
+    document.getElementById("siteName").value=site.name;
+    document.getElementById("siteUrl").value=site.url;
+    document.getElementById("siteCategory").value=site.category;
+    document.getElementById("siteIcon").value=site.icon;
+
+    document.getElementById("siteModal").classList.add("show");
+}
+
+/* SAVE WEBSITE */
+
+function saveSite(){
+
+    const name=document.getElementById("siteName").value.trim();
+    const url=document.getElementById("siteUrl").value.trim();
+    const category=document.getElementById("siteCategory").value;
+    const icon=document.getElementById("siteIcon").value.trim()||"🌐";
+
+    if(!name || !url){
+        alert("Please enter website name and URL.");
+        return;
+    }
+
+    let finalUrl=url;
+
+    if(!/^https?:\/\//i.test(finalUrl)){
+        finalUrl="https://"+finalUrl;
+    }
+
+    try{
+        const parsed=new URL(finalUrl);
+
+        if(parsed.protocol!=="https:" && parsed.protocol!=="http:"){
+            throw new Error("Invalid protocol");
+        }
+
+        finalUrl=parsed.href;
+
+    }catch(error){
+        alert("Please enter a valid website URL.");
+        return;
+    }
+
+    const newSite={
+        name:name,
+        url:finalUrl,
+        category:category,
+        icon:icon,
+        fav:editingIndex!==null?sites[editingIndex].fav:false
+    };
+
+    if(editingIndex!==null){
+        sites[editingIndex]=newSite;
+    }else{
+        sites.push(newSite);
+    }
+
+    saveData();
+    closeModal();
+    renderSites();
+}
+
+function closeModal(){
+    document.getElementById("siteModal").classList.remove("show");
+}
+
+/* DELETE WEBSITE */
+
+function deleteSite(){
+
+    if(!confirm("Delete this website?"))return;
+
+    sites.splice(selectedIndex,1);
+
+    saveData();
+    closeMenu();
+    renderSites();
+}
+
+/* FAVOURITES */
+
+function toggleFavourite(){
+
+    if(sites[selectedIndex]){
+        sites[selectedIndex].fav=!sites[selectedIndex].fav;
+    }
+
+    saveData();
+    closeMenu();
+    renderSites();
+}
+
+/* THEME */
+
+function toggleTheme(){
+
+    document.body.classList.toggle("light");
+
+    localStorage.setItem(
+        "animeverse_theme",
+        document.body.classList.contains("light")?"light":"dark"
+    );
+}
+
+function setAccent(color){
+
+    document.documentElement.style.setProperty("--accent",color);
+
+    localStorage.setItem("animeverse_accent",color);
+}
+
+/* RESET */
+
+function resetSites(){
+
+    if(!confirm("Reset all websites to default?"))return;
+
+    sites=JSON.parse(JSON.stringify(defaults));
+
+    saveData();
+    renderSites();
+
+    alert("Default websites restored.");
+}
+
+/* LOAD SAVED SETTINGS */
+
+function loadSettings(){
+
+    const theme=localStorage.getItem("animeverse_theme");
+    const accent=localStorage.getItem("animeverse_accent");
+
+    if(theme==="light"){
+        document.body.classList.add("light");
+    }
+
+    if(accent){
+        document.documentElement.style.setProperty("--accent",accent);
+    }
+}
+
+/* INITIALIZE */
+
+loadSettings();
+renderCategories();
+renderSites();
+
+</script>
+
+</body>
+</html>
